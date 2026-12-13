@@ -90,6 +90,7 @@ class LaboratoryRequestTest extends TestCase
     {
         $facility = Facility::factory()->create();
         $user = User::factory()->create(['facility_id' => $facility->id]);
+        Role::findOrCreate('médecin');
         $user->assignRole('médecin');
         $patient = Patient::factory()->create(['facility_id' => $facility->id]);
 
@@ -128,7 +129,7 @@ class LaboratoryRequestTest extends TestCase
         $this->postJson("/api/v1/laboratory-requests/{$request->id}/result", [
             'result_text' => 'Résultat normal',
             'interpretation' => 'Validé',
-        ])->assertOk()
+        ])->assertCreated()
           ->assertJsonPath('data.status', 'Validé');
 
         $this->assertDatabaseHas('laboratory_requests', [
@@ -146,6 +147,7 @@ class LaboratoryRequestTest extends TestCase
     {
         $facility = Facility::factory()->create();
         $user = User::factory()->create(['facility_id' => $facility->id]);
+        Role::findOrCreate('médecin');
         $user->assignRole('médecin');
 
         Sanctum::actingAs($user);

@@ -32,6 +32,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::apiResource('admissions', AdmissionController::class);
         Route::apiResource('consultations', ConsultationController::class);
         Route::apiResource('laboratory-requests', LaboratoryRequestController::class);
+        Route::post('laboratory-requests/{laboratory_request}/result', [LaboratoryRequestController::class, 'validateResult'])->name('laboratory-requests.result');
         Route::apiResource('prescriptions', PrescriptionController::class);
         Route::apiResource('invoices', InvoiceController::class);
         Route::apiResource('payments', PaymentController::class);
