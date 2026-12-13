@@ -46,5 +46,6 @@ class AuthServiceProvider extends ServiceProvider
         Payment::class => PaymentPolicy::class,
         QueueTicket::class => QueueTicketPolicy::class,
         Teleconsultation::class => TeleconsultationPolicy::class,
+        User::class => AnalyticsPolicy::class,
     ];
 }

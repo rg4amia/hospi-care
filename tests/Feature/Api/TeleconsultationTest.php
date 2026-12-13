@@ -46,7 +46,9 @@ it('forbids unauthorized users', function () {
 });
 
 it('validates teleconsultation creation payload', function () {
-    $user = User::factory()->create();
+    $facility = Facility::factory()->create();
+    $user = User::factory()->create(['facility_id' => $facility->id]);
+    $user->assignRole('médecin');
     Sanctum::actingAs($user);
 
     $this->postJson('/api/v1/teleconsultations', [
@@ -66,6 +68,7 @@ it('rejects a conflicting schedule', function () {
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
     $doctor = User::factory()->create(['facility_id' => $facility->id]);
     $user = User::factory()->create(['facility_id' => $facility->id]);
+    $user->assignRole('médecin');
     Sanctum::actingAs($user);
 
     Teleconsultation::factory()->create([
@@ -93,6 +96,7 @@ it('creates a teleconsultation successfully', function () {
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
     $doctor = User::factory()->create(['facility_id' => $facility->id]);
     $user = User::factory()->create(['facility_id' => $facility->id]);
+    $user->assignRole('médecin');
     Sanctum::actingAs($user);
 
     $response = $this->postJson('/api/v1/teleconsultations', [

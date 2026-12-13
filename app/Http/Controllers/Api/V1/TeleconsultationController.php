@@ -30,6 +30,8 @@ class TeleconsultationController extends Controller
 
     public function store(StoreTeleconsultationRequest $request): JsonResponse
     {
+        $this->authorize('create', Teleconsultation::class);
+
         $data = $request->validated();
         $data['facility_id'] = $request->user()?->facility_id;
 

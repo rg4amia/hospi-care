@@ -41,6 +41,8 @@ class InsuranceController extends Controller
 
     public function store(StoreInsuranceRequest $request): JsonResponse
     {
+        $this->authorize('create', Insurance::class);
+
         $data = $request->validated();
         $data['facility_id'] = $request->user()?->facility_id;
 

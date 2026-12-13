@@ -61,7 +61,8 @@ it('lists nursing cares with search and status filters within the facility', fun
 });
 
 it('validates nursing care creation payload', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create(['facility_id' => $facility->id]);
+    $user->assignRole('infirmier');
     Sanctum::actingAs($user);
 
     $this->postJson('/api/v1/nursing-cares', [

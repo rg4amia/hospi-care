@@ -41,6 +41,8 @@ class HomeVisitController extends Controller
 
     public function store(StoreHomeVisitRequest $request): JsonResponse
     {
+        $this->authorize('create', HomeVisit::class);
+
         $data = $request->validated();
         $data['facility_id'] = $request->user()?->facility_id;
 

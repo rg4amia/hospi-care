@@ -44,6 +44,7 @@ it('forbids unauthorized users', function () {
 it('validates insurance payloads', function () {
     $facility = Facility::factory()->create();
     $user = User::factory()->create(['facility_id' => $facility->id]);
+    $user->assignRole('caissier');
 
     Sanctum::actingAs($user);
 
@@ -58,6 +59,7 @@ it('validates insurance payloads', function () {
 it('creates insurances', function () {
     $facility = Facility::factory()->create();
     $user = User::factory()->create(['facility_id' => $facility->id]);
+    $user->assignRole('caissier');
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
 
     Sanctum::actingAs($user);

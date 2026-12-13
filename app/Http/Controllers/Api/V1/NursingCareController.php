@@ -39,6 +39,8 @@ class NursingCareController extends Controller
 
     public function store(StoreNursingCareRequest $request): JsonResponse
     {
+        $this->authorize('create', NursingCare::class);
+
         $data = $request->validated();
         $data['facility_id'] = $request->user()?->facility_id;
 

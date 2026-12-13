@@ -47,6 +47,7 @@ it('forbids unauthorized users', function () {
 it('validates home visit payloads', function () {
     $facility = Facility::factory()->create();
     $doctor = User::factory()->create(['facility_id' => $facility->id]);
+    $doctor->assignRole('médecin');
 
     Sanctum::actingAs($doctor);
 
