@@ -58,6 +58,8 @@ it('lists prescriptions with search and status filters within the facility', fun
 
 it('validates prescription creation payload', function () {
     $user = User::factory()->create();
+    Role::findOrCreate('médecin');
+    $user->syncRoles(['médecin']);
     Sanctum::actingAs($user);
 
     $this->postJson('/api/v1/prescriptions', [

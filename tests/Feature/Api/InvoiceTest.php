@@ -15,6 +15,8 @@ it('lists invoices with search and status filters within the facility', function
     $facility = Facility::factory()->create();
     $otherFacility = Facility::factory()->create();
     $user = User::factory()->create(['facility_id' => $facility->id]);
+    Role::findOrCreate('caissier');
+    $user->assignRole('caissier');
     Sanctum::actingAs($user);
 
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
@@ -65,6 +67,8 @@ it('returns not found for an invoice from another facility', function () {
     $facility = Facility::factory()->create();
     $otherFacility = Facility::factory()->create();
     $user = User::factory()->create(['facility_id' => $facility->id]);
+    Role::findOrCreate('caissier');
+    $user->assignRole('caissier');
     Sanctum::actingAs($user);
 
     $invoice = Invoice::factory()->create(['facility_id' => $otherFacility->id, 'patient_id' => Patient::factory()->create(['facility_id' => $otherFacility->id])->id]);
