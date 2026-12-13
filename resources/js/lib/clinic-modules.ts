@@ -50,7 +50,8 @@ export type ClinicModuleSlug =
     | 'patient-portal'
     | 'analytics'
     | 'administration'
-    | 'notifications';
+    | 'notifications'
+    | 'pharmacy';
 
 export type ClinicNavGroup = 'Principal' | 'Soins' | 'Gestion' | 'Système';
 
@@ -185,6 +186,22 @@ export const clinicModules: ClinicModule[] = [
             ['ORD-2025-001', 'KONE Awa', 'Dr. Mehta', '3', 'Validée'],
             ['ORD-2025-002', 'DIOP Moussa', 'Dr. Koné', '2', 'À délivrer'],
             ['ORD-2025-003', 'TRAORE Fatou', 'Dr. Diarra', '1', 'Délivrée'],
+        ],
+    },
+    {
+        slug: 'pharmacy',
+        href: prescriptions(),
+        label: 'Pharmacie & stock',
+        title: 'Pharmacie & stock',
+        description: 'Médicaments, lots, péremptions et délivrance.',
+        icon: ClipboardList,
+        group: 'Soins',
+        actionLabel: 'Nouveau médicament',
+        columns: ['Médicament', 'Lot', 'Stock', 'Péremption', 'Alerte'],
+        rows: [
+            ['Amoxicilline 500 mg', 'LOT-12045', '42', '06/2027', 'Bas'],
+            ['Paracétamol 1 g', 'LOT-12211', '128', '11/2026', 'OK'],
+            ['Ibuprofène 400 mg', 'LOT-11987', '9', '02/2026', 'Critique'],
         ],
     },
     {

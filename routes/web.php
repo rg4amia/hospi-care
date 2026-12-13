@@ -1,17 +1,18 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
     Route::inertia('clinical', 'clinical')->name('clinical.index');
 
     Route::prefix('clinic')->name('clinic.')->group(function () {
         $modules = [
             'patients', 'patient-card', 'appointments', 'queue',
-            'consultations', 'laboratory', 'prescriptions', 'hospitalization',
+            'consultations', 'laboratory', 'prescriptions', 'pharmacy', 'hospitalization',
             'telemedicine', 'home-visits', 'billing', 'patient-portal',
             'analytics', 'administration', 'notifications',
         ];

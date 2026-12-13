@@ -6,7 +6,7 @@
 - [x] Relever le stack réel et les versions depuis les manifests (`composer.json:11-31`, `package.json:5-53`).
 - [x] Relever les routes de base déjà présentes (`routes/web.php:5-11`, `routes/settings.php:8-27`).
 - [x] Relever les écrans Inertia déjà livrés (`resources/js/pages/auth/login.tsx:1-117`, `resources/js/pages/dashboard.tsx:1-20`).
-- [ ] Rejouer `php artisan route:list` quand le runtime PHP sera compatible avec le projet.
+- [x] Rejouer `php artisan route:list` quand le runtime PHP sera compatible avec le projet.
 
 ## Phase 1 — squelette métier
 - [ ] Créer l’ossature des domaines Administration, Patients, Appointments, Admissions, Consultations, Billing, Notifications et Reporting dans les namespaces existants.

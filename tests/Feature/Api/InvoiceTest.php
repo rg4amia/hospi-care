@@ -20,11 +20,11 @@ it('lists invoices with search and status filters within the facility', function
     Sanctum::actingAs($user);
 
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
-    Invoice::factory()->create(['facility_id' => $facility->id, 'patient_id' => $patient->id, 'number' => 'INV-001', 'status' => 'Émise']);
+    Invoice::factory()->create(['facility_id' => $facility->id, 'patient_id' => $patient->id, 'number' => 'INV-001', 'status' => 'Brouillon']);
     Invoice::factory()->create(['facility_id' => $facility->id, 'patient_id' => $patient->id, 'number' => 'INV-002', 'status' => 'Payée']);
-    Invoice::factory()->create(['facility_id' => $otherFacility->id, 'patient_id' => Patient::factory()->create(['facility_id' => $otherFacility->id])->id, 'number' => 'INV-003', 'status' => 'Émise']);
+    Invoice::factory()->create(['facility_id' => $otherFacility->id, 'patient_id' => Patient::factory()->create(['facility_id' => $otherFacility->id])->id, 'number' => 'INV-003', 'status' => 'Brouillon']);
 
-    $response = $this->getJson('/api/v1/invoices?search=INV-001&status=Émise');
+    $response = $this->getJson('/api/v1/invoices?search=INV-001&status=Brouillon');
 
     $response->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.number', 'INV-001');
 });

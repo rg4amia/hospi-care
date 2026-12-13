@@ -96,6 +96,6 @@ class NotificationTest extends TestCase
         $notification = Notification::query()->where('user_id', $recipient->id)->where('channel', 'database')->firstOrFail();
         $this->getJson('/api/v1/notifications/'.$notification->id)
             ->assertOk()
-            ->assertJsonPath('data.subject', 'Bienvenue');
+            ->assertJsonPath('subject', 'Bienvenue');
     }
 }

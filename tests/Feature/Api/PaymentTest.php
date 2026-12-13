@@ -40,6 +40,8 @@ it('creates a payment and updates the invoice balance', function () {
     $facility = Facility::factory()->create();
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
     $user = User::factory()->create(['facility_id' => $facility->id]);
+    Role::findOrCreate('caissier');
+    $user->assignRole('caissier');
     Sanctum::actingAs($user);
 
     $invoice = Invoice::factory()->create(['facility_id' => $facility->id, 'patient_id' => $patient->id, 'subtotal_amount' => 20000, 'paid_amount' => 0, 'balance_amount' => 20000, 'status' => 'Émise']);

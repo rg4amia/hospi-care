@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\PatientCardTokenController;
 use App\Http\Controllers\Api\V1\PatientController;
 use App\Http\Controllers\Api\V1\PaymentController;
+use App\Http\Controllers\Api\V1\PharmacyController;
 use App\Http\Controllers\Api\V1\PrescriptionController;
 use App\Http\Controllers\Api\V1\QueueTicketController;
 use Illuminate\Support\Facades\Route;
@@ -34,6 +35,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::apiResource('laboratory-requests', LaboratoryRequestController::class);
         Route::post('laboratory-requests/{laboratory_request}/result', [LaboratoryRequestController::class, 'validateResult'])->name('laboratory-requests.result');
         Route::apiResource('prescriptions', PrescriptionController::class);
+        Route::apiResource('medications', PharmacyController::class);
+        Route::post('prescriptions/{prescription}/dispense', [PharmacyController::class, 'dispense'])->name('prescriptions.dispense');
+        Route::post('stock-movements', [PharmacyController::class, 'storeStockMovement'])->name('stock-movements.store');
         Route::apiResource('invoices', InvoiceController::class);
         Route::apiResource('payments', PaymentController::class);
         Route::apiResource('notifications', NotificationController::class)->only(['index', 'show', 'store']);

@@ -14,6 +14,6 @@ class NotificationPolicy
 
     public function create(User $user): bool
     {
-        return true;
+        return $user->hasRole('administrateur');
     }
 }

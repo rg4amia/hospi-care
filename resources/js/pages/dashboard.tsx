@@ -1,4 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import type { PageProps } from '@inertiajs/core';
 import {
     AlertTriangle,
     ArrowRight,
@@ -45,7 +46,7 @@ const todayAppointments: ScheduleEntry[] = [
     { time: '14:00', patient: 'Rakesh Patel', reason: 'Suivi', status: 'En attente' },
 ];
 
-const queueSegments: DonutSegment[] = [
+const defaultQueueSegments: DonutSegment[] = [
     { label: 'En attente', value: 14, color: 'var(--chart-1)' },
     { label: 'En consultation', value: 16, color: 'var(--chart-2)' },
     { label: 'Terminés', value: 10, color: 'var(--chart-3)' },
@@ -91,6 +92,17 @@ const riskAlerts = [
     { level: 'Risque moyen', patient: 'Mohit Bansal', detail: 'Cholestérol élevé', tone: 'warning' },
 ] as const;
 
+type DashboardPageProps = PageProps & {
+    auth: { user: { name: string } };
+    filters?: { period: string; facility_id: number | null };
+    facilities?: Array<{ id: number; name: string; code: string }>;
+    summary?: Record<string, number>;
+    reporting?: {
+        queue: DonutSegment[];
+        alerts: Array<{ label: string; value: number; tone: 'orange' | 'violet' | 'red' }>;
+    };
+};
+
 const reminders = [
     { label: '5 suivis prévus aujourd’hui', action: 'Voir', icon: CalendarCheck },
     { label: '12 résultats de laboratoire à revoir', action: 'Revoir', icon: FlaskConical },
@@ -110,9 +122,13 @@ function greetingFor(date: Date): string {
 }
 
 export default function Dashboard() {
-    const { auth } = usePage().props;
+    const { auth, filters, facilities, reporting, summary } = usePage<DashboardPageProps>().props;
     const now = new Date();
     const firstName = auth.user.name.split(' ')[0];
+    const queueSegments = reporting?.queue ?? defaultQueueSegments;
+    const alertCount = reporting?.alerts.reduce((total, alert) => total + alert.value, 0) ?? 0;
+    const selectedPeriod = filters?.period ?? '7d';
+    const selectedFacility = filters?.facility_id ?? '';
 
     return (
         <>
@@ -197,13 +213,13 @@ export default function Dashboard() {
                     </section>
 
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-                        <StatCard label="Patients aujourd’hui" value={42} icon={Users} trend="12 %" />
-                        <StatCard label="Ordonnances en attente" value={18} icon={Pill} tone="orange" trend="8 %" />
-                        <StatCard label="Résultats à revoir" value={26} icon={FlaskConical} tone="violet" trend="15 %" />
-                        <StatCard label="Patients en suivi" value={31} icon={UserRoundCheck} tone="green" trend="10 %" />
+                        <StatCard label="Patients aujourd’hui" value={summary?.patients_today ?? 42} icon={Users} trend="12 %" />
+                        <StatCard label="Rendez-vous" value={summary?.appointments ?? 0} icon={CalendarCheck} tone="orange" trend="8 %" />
+                        <StatCard label="File d’attente" value={summary?.queue_waiting ?? 0} icon={AlertTriangle} tone="violet" trend="15 %" />
+                        <StatCard label="Consultations" value={summary?.consultations ?? 0} icon={UserRoundCheck} tone="green" trend="10 %" />
                         <StatCard
                             label="Alertes urgentes"
-                            value={3}
+                            value={alertCount}
                             icon={AlertTriangle}
                             tone="red"
                             footer={
@@ -263,19 +279,19 @@ export default function Dashboard() {
 
                         <Panel title="État de la file d’attente" actionHref={queueRoute()}>
                             <div className="flex flex-col items-center gap-5 sm:flex-row lg:flex-col xl:flex-row">
-                                <DonutChart segments={queueSegments} size={140} />
+                                <DonutChart segments={queueSegments} size={140} centerLabel="File" />
                                 <div className="w-full">
                                     <DonutLegend segments={queueSegments} />
                                 </div>
                             </div>
                             <div className="mt-5 grid grid-cols-2 gap-4 border-t pt-4 text-xs">
                                 <div>
-                                    <p className="text-muted-foreground">Attente moyenne</p>
-                                    <p className="mt-1 text-lg font-semibold text-foreground">18 min</p>
+                                    <p className="font-semibold text-foreground">{summary?.invoices ?? 0}</p>
+                                    <p className="text-muted-foreground">Factures suivies</p>
                                 </div>
                                 <div>
-                                    <p className="text-muted-foreground">Attente la plus longue</p>
-                                    <p className="mt-1 text-lg font-semibold text-foreground">45 min</p>
+                                    <p className="font-semibold text-foreground">{summary?.payments ?? 0}</p>
+                                    <p className="text-muted-foreground">Paiements enregistrés</p>
                                 </div>
                             </div>
                         </Panel>
