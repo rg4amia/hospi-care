@@ -18,7 +18,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $facilities = Facility::factory()->count(2)->create();
+        $primaryFacility = Facility::factory()->create([
+            'name' => 'Clinique Demo',
+            'code' => 'FAC-DEMO',
+        ]);
+
+        $secondaryFacility = Facility::factory()->create();
 
         $roles = [
             'administrateur',
@@ -45,15 +50,19 @@ class DatabaseSeeder extends Seeder
         }
 
         User::factory()->create([
-            'facility_id' => $facilities[0]->id,
+            'facility_id' => $primaryFacility->id,
             'name' => 'Admin Demo',
             'email' => 'admin@medicore.test',
         ])->assignRole('administrateur');
 
         User::factory()->create([
-            'facility_id' => $facilities[1]->id,
+            'facility_id' => $secondaryFacility->id,
             'name' => 'Médecin Demo',
             'email' => 'medecin@medicore.test',
         ])->assignRole('médecin');
+
+        $this->call([
+            PrescriptionSeeder::class,
+        ]);
     }
 }

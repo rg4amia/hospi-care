@@ -1,6 +1,13 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AdmissionController;
+use App\Http\Controllers\Api\V1\AppointmentController;
+use App\Http\Controllers\Api\V1\ConsultationController;
 use App\Http\Controllers\Api\V1\FacilityController;
+use App\Http\Controllers\Api\V1\NotificationController;
+use App\Http\Controllers\Api\V1\PatientCardTokenController;
+use App\Http\Controllers\Api\V1\PatientController;
+use App\Http\Controllers\Api\V1\QueueTicketController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->name('api.v1.')->group(function (): void {
@@ -11,5 +18,15 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::middleware('auth:sanctum')->group(function (): void {
         Route::apiResource('facilities', FacilityController::class)
             ->except(['destroy']);
+
+        Route::apiResource('patients', PatientController::class);
+        Route::get('patients/{patient}/card', [PatientCardTokenController::class, 'show'])->name('patients.card.show');
+        Route::post('patients/{patient}/card', [PatientCardTokenController::class, 'store'])->name('patients.card.store');
+        Route::delete('patients/{patient}/card', [PatientCardTokenController::class, 'destroy'])->name('patients.card.destroy');
+        Route::apiResource('appointments', AppointmentController::class);
+        Route::apiResource('queue-tickets', QueueTicketController::class);
+        Route::apiResource('admissions', AdmissionController::class);
+        Route::apiResource('consultations', ConsultationController::class);
+        Route::apiResource('notifications', NotificationController::class)->only(['index', 'show', 'store']);
     });
 });

@@ -1,0 +1,116 @@
+<?php
+
+namespace Tests\Feature\Api;
+
+use App\Enums\PatientStatus;
+use App\Models\Facility;
+use App\Models\Patient;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
+use Spatie\Permission\Models\Role;
+use Tests\TestCase;
+
+class PatientTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_guest_is_unauthorized(): void
+    {
+        $response = $this->getJson('/api/v1/patients');
+
+        $response->assertUnauthorized();
+    }
+
+    public function test_list_is_paginated_and_filterable(): void
+    {
+        $facility = Facility::factory()->create();
+        $user = User::factory()->for($facility)->create();
+        Sanctum::actingAs($user);
+
+        Patient::factory()->for($facility)->create(['first_name' => 'Alice', 'status' => PatientStatus::Actif]);
+        Patient::factory()->for($facility)->create(['first_name' => 'Bob', 'status' => PatientStatus::Inactif]);
+        Patient::factory()->for(Facility::factory())->create(['first_name' => 'Charlie', 'status' => PatientStatus::Actif]);
+
+        $response = $this->getJson('/api/v1/patients?search=Ali&status=Actif');
+
+        $response->assertOk()
+            ->assertJsonStructure(['data', 'links', 'meta'])
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.first_name', 'Alice');
+    }
+
+    public function test_cross_facility_patient_returns_404(): void
+    {
+        $facility = Facility::factory()->create();
+        $otherFacility = Facility::factory()->create();
+        $user = User::factory()->for($facility)->create();
+        Sanctum::actingAs($user);
+
+        $patient = Patient::factory()->for($otherFacility)->create();
+
+        $this->getJson('/api/v1/patients/'.$patient->id)->assertNotFound();
+    }
+
+    public function test_non_authorized_role_gets_403(): void
+    {
+        $facility = Facility::factory()->create();
+        $user = User::factory()->for($facility)->create();
+        Role::findOrCreate('patient');
+        $user->syncRoles(['patient']);
+        Sanctum::actingAs($user);
+
+        $this->postJson('/api/v1/patients', [])->assertForbidden();
+    }
+
+    public function test_validation_errors_on_store(): void
+    {
+        $facility = Facility::factory()->create();
+        $user = User::factory()->for($facility)->create();
+        Role::findOrCreate('médecin');
+        $user->syncRoles(['médecin']);
+        Sanctum::actingAs($user);
+
+        $this->postJson('/api/v1/patients', [
+            'patient_number' => '',
+            'first_name' => '',
+            'last_name' => '',
+            'status' => 'Unknown',
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors(['patient_number', 'first_name', 'last_name', 'status']);
+    }
+
+    public function test_can_create_update_and_delete_patient(): void
+    {
+        $facility = Facility::factory()->create();
+        $user = User::factory()->for($facility)->create();
+        Role::findOrCreate('médecin');
+        $user->syncRoles(['médecin']);
+        Sanctum::actingAs($user);
+
+        $create = $this->postJson('/api/v1/patients', [
+            'patient_number' => 'PAT-1234',
+            'first_name' => 'Jane',
+            'last_name' => 'Doe',
+            'phone' => '0600000000',
+            'birth_date' => '1990-01-01',
+            'sex' => 'F',
+            'status' => 'Actif',
+        ]);
+
+        $create->assertCreated()->assertJsonPath('data.patient_number', 'PAT-1234');
+        $patientId = $create->json('data.id');
+
+        $this->putJson('/api/v1/patients/'.$patientId, [
+            'patient_number' => 'PAT-1234',
+            'first_name' => 'Janet',
+            'last_name' => 'Doe',
+            'phone' => '0600000001',
+            'birth_date' => '1990-01-01',
+            'sex' => 'F',
+            'status' => 'Inactif',
+        ])->assertOk()->assertJsonPath('data.first_name', 'Janet');
+
+        $this->deleteJson('/api/v1/patients/'.$patientId)->assertNoContent();
+    }
+}

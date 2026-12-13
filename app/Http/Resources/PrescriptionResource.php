@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Resources;
+
+use App\Models\Prescription;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * @mixin Prescription
+ */
+class PrescriptionResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'facility_id' => $this->facility_id,
+            'patient_id' => $this->patient_id,
+            'prescriber_id' => $this->prescriber_id,
+            'reference' => $this->reference,
+            'diagnosis' => $this->diagnosis,
+            'status' => $this->status instanceof \BackedEnum ? $this->status->value : $this->status,
+            'prescribed_at' => $this->prescribed_at,
+            'validated_at' => $this->validated_at,
+            'ready_at' => $this->ready_at,
+            'delivered_at' => $this->delivered_at,
+            'items' => PrescriptionItemResource::collection($this->whenLoaded('items')),
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+        ];
+    }
+}

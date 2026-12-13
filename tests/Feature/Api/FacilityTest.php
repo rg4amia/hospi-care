@@ -51,7 +51,7 @@ it('validates facility creation payload', function () {
     $response->assertUnprocessable()->assertJsonValidationErrors(['name', 'code']);
 });
 
-it('creates a facility for an administrator', function () {
+it('creates a facility for an administrator and logs the activity', function () {
     Role::findOrCreate('administrateur');
 
     $user = User::factory()->create();
@@ -77,6 +77,11 @@ it('creates a facility for an administrator', function () {
     $this->assertDatabaseHas('facilities', [
         'code' => 'FAC-001',
         'name' => 'Clinique Amani',
+    ]);
+
+    $this->assertDatabaseHas('activity_log', [
+        'log_name' => 'facility',
+        'description' => 'created',
     ]);
 });
 
