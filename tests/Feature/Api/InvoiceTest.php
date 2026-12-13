@@ -5,6 +5,7 @@ use App\Models\Invoice;
 use App\Models\Patient;
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;
+use Spatie\Permission\Models\Role;
 
 it('rejects unauthenticated invoice requests', function () {
     $this->getJson('/api/v1/invoices')->assertUnauthorized();
@@ -28,6 +29,8 @@ it('lists invoices with search and status filters within the facility', function
 
 it('validates invoice creation payload', function () {
     $user = User::factory()->create();
+    Role::findOrCreate('caissier');
+    $user->assignRole('caissier');
     Sanctum::actingAs($user);
 
     $this->postJson('/api/v1/invoices', [])->assertUnprocessable()->assertJsonValidationErrors(['patient_id', 'number', 'status', 'payment_mode', 'subtotal_amount', 'lines']);
@@ -37,6 +40,8 @@ it('creates an invoice with lines and keeps FCFA amounts', function () {
     $facility = Facility::factory()->create();
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
     $user = User::factory()->create(['facility_id' => $facility->id]);
+    Role::findOrCreate('caissier');
+    $user->assignRole('caissier');
     Sanctum::actingAs($user);
 
     $response = $this->postJson('/api/v1/invoices', [

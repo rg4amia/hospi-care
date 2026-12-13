@@ -8,6 +8,7 @@ use App\Models\Patient;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class LaboratoryRequestTest extends TestCase
@@ -24,6 +25,7 @@ class LaboratoryRequestTest extends TestCase
         $facility = Facility::factory()->create();
         $otherFacility = Facility::factory()->create();
         $user = User::factory()->create(['facility_id' => $facility->id]);
+        Role::findOrCreate('laborantin');
         $user->assignRole('laborantin');
 
         $patient = Patient::factory()->create(['facility_id' => $facility->id]);
@@ -58,6 +60,7 @@ class LaboratoryRequestTest extends TestCase
         $facility = Facility::factory()->create();
         $otherFacility = Facility::factory()->create();
         $user = User::factory()->create(['facility_id' => $facility->id]);
+        Role::findOrCreate('laborantin');
         $user->assignRole('laborantin');
 
         $request = LaboratoryRequest::factory()->create(['facility_id' => $otherFacility->id]);
@@ -71,6 +74,7 @@ class LaboratoryRequestTest extends TestCase
     {
         $facility = Facility::factory()->create();
         $user = User::factory()->create(['facility_id' => $facility->id]);
+        Role::findOrCreate('caissier');
         $user->assignRole('caissier');
 
         Sanctum::actingAs($user);
@@ -110,6 +114,7 @@ class LaboratoryRequestTest extends TestCase
     {
         $facility = Facility::factory()->create();
         $user = User::factory()->create(['facility_id' => $facility->id]);
+        Role::findOrCreate('laborantin');
         $user->assignRole('laborantin');
         $patient = Patient::factory()->create(['facility_id' => $facility->id]);
         $request = LaboratoryRequest::factory()->create([

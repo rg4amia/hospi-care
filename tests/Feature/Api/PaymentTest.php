@@ -6,6 +6,7 @@ use App\Models\Patient;
 use App\Models\Payment;
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;
+use Spatie\Permission\Models\Role;
 
 it('rejects unauthenticated payment requests', function () {
     $this->getJson('/api/v1/payments')->assertUnauthorized();
@@ -15,6 +16,8 @@ it('lists payments within the facility', function () {
     $facility = Facility::factory()->create();
     $otherFacility = Facility::factory()->create();
     $user = User::factory()->create(['facility_id' => $facility->id]);
+    Role::findOrCreate('caissier');
+    $user->assignRole('caissier');
     Sanctum::actingAs($user);
 
     $invoice = Invoice::factory()->create(['facility_id' => $facility->id, 'patient_id' => Patient::factory()->create(['facility_id' => $facility->id])->id]);
@@ -26,6 +29,8 @@ it('lists payments within the facility', function () {
 
 it('validates payment creation payload', function () {
     $user = User::factory()->create();
+    Role::findOrCreate('caissier');
+    $user->assignRole('caissier');
     Sanctum::actingAs($user);
 
     $this->postJson('/api/v1/payments', [])->assertUnprocessable()->assertJsonValidationErrors(['invoice_id', 'reference', 'method', 'amount']);

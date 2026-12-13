@@ -4,9 +4,13 @@ use App\Http\Controllers\Api\V1\AdmissionController;
 use App\Http\Controllers\Api\V1\AppointmentController;
 use App\Http\Controllers\Api\V1\ConsultationController;
 use App\Http\Controllers\Api\V1\FacilityController;
+use App\Http\Controllers\Api\V1\InvoiceController;
+use App\Http\Controllers\Api\V1\LaboratoryRequestController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\PatientCardTokenController;
 use App\Http\Controllers\Api\V1\PatientController;
+use App\Http\Controllers\Api\V1\PaymentController;
+use App\Http\Controllers\Api\V1\PrescriptionController;
 use App\Http\Controllers\Api\V1\QueueTicketController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +31,10 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::apiResource('queue-tickets', QueueTicketController::class);
         Route::apiResource('admissions', AdmissionController::class);
         Route::apiResource('consultations', ConsultationController::class);
+        Route::apiResource('laboratory-requests', LaboratoryRequestController::class);
+        Route::apiResource('prescriptions', PrescriptionController::class);
+        Route::apiResource('invoices', InvoiceController::class);
+        Route::apiResource('payments', PaymentController::class);
         Route::apiResource('notifications', NotificationController::class)->only(['index', 'show', 'store']);
     });
 });

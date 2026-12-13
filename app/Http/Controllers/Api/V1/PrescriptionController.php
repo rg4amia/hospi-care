@@ -72,7 +72,7 @@ class PrescriptionController extends Controller
             unset($data['items']);
         }
 
-        DB::transaction(function () use ($prescription, $data, $items ?? null): void {
+        DB::transaction(function () use ($prescription, $data, $items): void {
             $prescription->update($data);
 
             if (isset($items)) {
