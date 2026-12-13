@@ -1,0 +1,27 @@
+{"t":"2026-12-12T21:27:36.263Z","stage":"run","name":"turn","detail":"mode=plan"}
+{"t":"2026-12-12T21:27:40.878Z","stage":"tool","name":"graph_query","ok":true,"detail":"Graphe graphify : docs backlog MVP and project tasks"}
+{"t":"2026-12-12T21:27:45.453Z","stage":"tool","name":"read_file","ok":false,"detail":"Introuvable : .ai/rules/index.md"}
+{"t":"2026-12-12T21:27:45.460Z","stage":"tool","name":"search","ok":false,"detail":"Introuvable : .ai/rules · Introuvable : .ai/rules · Introuvable : .ai/rules"}
+{"t":"2026-12-12T21:27:45.460Z","stage":"tool","name":"list_dir","ok":true,"detail":"Liste de docs"}
+{"t":"2026-12-12T21:27:45.460Z","stage":"tool","name":"read_file","ok":true,"detail":"Lecture de docs/backlog-mvp.md"}
+{"t":"2026-12-12T21:27:52.742Z","stage":"tool","name":"read_file","ok":true,"detail":"Lecture de docs/README.md"}
+{"t":"2026-12-12T21:27:52.753Z","stage":"tool","name":"search","ok":true,"detail":"Recherche : backlog-mvp · Recherche : tâches · Recherche : tache · Recherche : tasks"}
+{"t":"2026-12-12T21:27:58.600Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:28:05.233Z","stage":"gate","name":"plan","ok":false,"detail":"cipp"}
+{"t":"2026-12-12T21:28:09.555Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:28:11.740Z","stage":"end","name":"done","ok":true,"detail":""}
+{"t":"2026-12-12T21:28:45.779Z","stage":"run","name":"turn","detail":"mode=full"}
+{"t":"2026-12-12T21:28:51.567Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:28:56.513Z","stage":"tool","name":"read_file","ok":true,"detail":"Lecture de docs/presentation-generale.md · Lecture de docs/cahier-des-charges-fonctionnel.md · Lecture de docs/architecture.md · Lecture de docs/maquettes.md · Lecture de docs/strategie-tests.md · Lec"}
+{"t":"2026-12-12T21:29:07.482Z","stage":"tool","name":"write_file","ok":true,"detail":"Créé : docs/taches-projet.md"}
+{"t":"2026-12-12T21:29:09.833Z","stage":"tool","name":"edit_file","ok":true,"detail":"Modifié : docs/README.md"}
+{"t":"2026-12-12T21:29:12.081Z","stage":"tool","name":"read_file","ok":true,"detail":"Lecture de docs/taches-projet.md"}
+{"t":"2026-12-12T21:29:12.081Z","stage":"tool","name":"read_file","ok":true,"detail":"Lecture de docs/README.md"}
+{"t":"2026-12-12T21:29:14.908Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:29:20.163Z","stage":"end","name":"done","ok":true,"detail":""}
+{"t":"2026-12-12T21:29:37.253Z","stage":"run","name":"turn","detail":"mode=full"}
+{"t":"2026-12-12T21:29:43.611Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:30:01.799Z","stage":"tool","name":"write_file","ok":true,"detail":"Remplacé : docs/taches-projet.md"}
+{"t":"2026-12-12T21:30:04.488Z","stage":"tool","name":"read_file","ok":true,"detail":"Lecture de docs/taches-projet.md"}
+{"t":"2026-12-12T21:30:06.995Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:30:11.250Z","stage":"end","name":"done","ok":true,"detail":""}

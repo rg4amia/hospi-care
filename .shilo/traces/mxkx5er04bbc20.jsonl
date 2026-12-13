@@ -1,0 +1,39 @@
+{"t":"2026-12-12T21:20:37.660Z","stage":"run","name":"turn","detail":"mode=full"}
+{"t":"2026-12-12T21:20:40.760Z","stage":"tool","name":"use_skill","ok":true,"detail":"Compétence : graphify"}
+{"t":"2026-12-12T21:20:43.257Z","stage":"tool","name":"graph_query","ok":true,"detail":"Graphe graphify : Documentation, README, routes web, pages Inertia, et structu"}
+{"t":"2026-12-12T21:20:45.393Z","stage":"tool","name":"read_file","ok":true,"detail":"Introuvable : README.md · Lecture de composer.json · Lecture de package.json · Lecture de routes/web.php · Lecture de routes/settings.php · Lecture de app/Http/Middleware/HandleInertiaRequests.php"}
+{"t":"2026-12-12T21:20:47.643Z","stage":"tool","name":"list_dir","ok":true,"detail":"Liste de ."}
+{"t":"2026-12-12T21:20:50.416Z","stage":"tool","name":"write_file","ok":true,"detail":"Créé : docs/README.md"}
+{"t":"2026-12-12T21:20:53.862Z","stage":"tool","name":"write_file","ok":true,"detail":"Créé : docs/presentation-generale.md"}
+{"t":"2026-12-12T21:20:58.248Z","stage":"tool","name":"write_file","ok":true,"detail":"Créé : docs/cahier-des-charges-fonctionnel.md"}
+{"t":"2026-12-12T21:21:01.500Z","stage":"tool","name":"write_file","ok":true,"detail":"Créé : docs/architecture.md"}
+{"t":"2026-12-12T21:21:04.341Z","stage":"tool","name":"write_file","ok":true,"detail":"Créé : docs/backlog-mvp.md"}
+{"t":"2026-12-12T21:21:07.163Z","stage":"tool","name":"write_file","ok":true,"detail":"Créé : docs/maquettes.md"}
+{"t":"2026-12-12T21:21:09.683Z","stage":"tool","name":"write_file","ok":true,"detail":"Créé : docs/strategie-tests.md"}
+{"t":"2026-12-12T21:21:12.445Z","stage":"tool","name":"write_file","ok":true,"detail":"Créé : docs/plan-deploiement.md"}
+{"t":"2026-12-12T21:21:15.112Z","stage":"tool","name":"run_command","ok":true,"detail":"Vérification syntaxe PHP des fichiers lus"}
+{"t":"2026-12-12T21:21:19.596Z","stage":"end","name":"done","ok":true,"detail":""}
+{"t":"2026-12-12T21:24:46.051Z","stage":"run","name":"turn","detail":"mode=plan"}
+{"t":"2026-12-12T21:24:48.427Z","stage":"tool","name":"use_skill","ok":true,"detail":"Compétence : laravel-best-practices"}
+{"t":"2026-12-12T21:24:58.969Z","stage":"end","name":"done","ok":true,"detail":""}
+{"t":"2026-12-12T21:25:52.594Z","stage":"run","name":"turn","detail":"mode=plan"}
+{"t":"2026-12-12T21:25:54.911Z","stage":"tool","name":"list_dir","ok":true,"detail":"Liste de docs"}
+{"t":"2026-12-12T21:25:57.068Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:25:59.020Z","stage":"tool","name":"use_skill","ok":true,"detail":"Compétence : testing-best-practices"}
+{"t":"2026-12-12T21:26:01.018Z","stage":"tool","name":"read_file","ok":true,"detail":"Lecture de docs/backlog-mvp.md"}
+{"t":"2026-12-12T21:26:03.013Z","stage":"tool","name":"read_file","ok":true,"detail":"Lecture de docs/architecture.md"}
+{"t":"2026-12-12T21:26:05.105Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:26:06.935Z","stage":"tool","name":"use_skill","ok":true,"detail":"Compétence : laravel-best-practices"}
+{"t":"2026-12-12T21:26:09.062Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:26:11.250Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:26:13.082Z","stage":"tool","name":"read_file","ok":false,"detail":"Introuvable : docs/taches.md"}
+{"t":"2026-12-12T21:26:15.092Z","stage":"tool","name":"use_skill","ok":true,"detail":"Compétence : infer-conventions"}
+{"t":"2026-12-12T21:26:17.243Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:26:19.015Z","stage":"tool","name":"read_file","ok":false,"detail":"Introuvable : docs/taches.md"}
+{"t":"2026-12-12T21:26:21.233Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:26:23.405Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:26:25.420Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:26:27.600Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:26:29.855Z","stage":"gate","name":"plan","ok":false,"detail":"cci"}
+{"t":"2026-12-12T21:26:31.984Z","stage":"tool","name":"update_plan","ok":true,"detail":"Plan mis à jour"}
+{"t":"2026-12-12T21:26:33.989Z","stage":"end","name":"done","ok":true,"detail":""}
