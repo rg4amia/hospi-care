@@ -23,8 +23,10 @@ class PharmacyController extends Controller
             $query->select(DB::raw('coalesce(sum(quantity_remaining), 0)'));
         }]);
 
-        if ($request->user() !== null && ! $request->user()->hasRole('administrateur')) {
-            $query->where('facility_id', $request->user()->facility_id);
+        $user = $request->user();
+
+        if ($user !== null && ! $user->hasRole('administrateur')) {
+            $query->where('facility_id', $user->facility_id);
         }
 
         return response()->json([
@@ -61,11 +63,12 @@ class PharmacyController extends Controller
     {
         $movement = DB::transaction(function () use ($request): StockMovement {
             $data = $request->validated();
+            $facilityId = $request->user()?->facility_id ?? $data['facility_id'] ?? null;
             $batch = null;
 
             if (($data['type'] ?? null) === 'incoming') {
                 $batch = StockBatch::query()->create([
-                    'facility_id' => $data['facility_id'],
+                    'facility_id' => $facilityId,
                     'medication_id' => $data['medication_id'],
                     'batch_number' => $data['batch_number'],
                     'supplier_name' => $data['supplier_name'] ?? null,
@@ -75,12 +78,14 @@ class PharmacyController extends Controller
                     'received_at' => $data['received_at'] ?? now(),
                 ]);
             } elseif (($data['type'] ?? null) === 'dispense' && isset($data['stock_batch_id'])) {
-                $batch = StockBatch::query()->findOrFail($data['stock_batch_id']);
+                $batch = StockBatch::query()
+                    ->where('facility_id', $facilityId)
+                    ->findOrFail($data['stock_batch_id']);
                 $batch->decrement('quantity_remaining', $data['quantity']);
             }
 
             return StockMovement::query()->create([
-                'facility_id' => $data['facility_id'],
+                'facility_id' => $facilityId,
                 'medication_id' => $data['medication_id'],
                 'stock_batch_id' => $batch?->id ?? ($data['stock_batch_id'] ?? null),
                 'prescription_id' => $data['prescription_id'] ?? null,

@@ -9,7 +9,9 @@ class StoreStockMovementRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        $user = $this->user();
+
+        return $user !== null && ($user->hasRole('administrateur') || $user->facility_id !== null);
     }
 
     /**

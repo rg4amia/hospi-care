@@ -4,15 +4,20 @@ use App\Http\Controllers\Api\V1\AdmissionController;
 use App\Http\Controllers\Api\V1\AppointmentController;
 use App\Http\Controllers\Api\V1\ConsultationController;
 use App\Http\Controllers\Api\V1\FacilityController;
+use App\Http\Controllers\Api\V1\HomeVisitController;
+use App\Http\Controllers\Api\V1\HospitalizationController;
+use App\Http\Controllers\Api\V1\InsuranceController;
 use App\Http\Controllers\Api\V1\InvoiceController;
 use App\Http\Controllers\Api\V1\LaboratoryRequestController;
 use App\Http\Controllers\Api\V1\NotificationController;
+use App\Http\Controllers\Api\V1\NursingCareController;
 use App\Http\Controllers\Api\V1\PatientCardTokenController;
 use App\Http\Controllers\Api\V1\PatientController;
 use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\PharmacyController;
 use App\Http\Controllers\Api\V1\PrescriptionController;
 use App\Http\Controllers\Api\V1\QueueTicketController;
+use App\Http\Controllers\Api\V1\TeleconsultationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->name('api.v1.')->group(function (): void {
@@ -31,6 +36,12 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::apiResource('appointments', AppointmentController::class);
         Route::apiResource('queue-tickets', QueueTicketController::class);
         Route::apiResource('admissions', AdmissionController::class);
+        Route::apiResource('hospitalizations', HospitalizationController::class);
+        Route::apiResource('nursing-cares', NursingCareController::class);
+        Route::apiResource('teleconsultations', TeleconsultationController::class);
+        Route::apiResource('home-visits', HomeVisitController::class);
+        Route::apiResource('insurances', InsuranceController::class);
+        Route::get('analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
         Route::apiResource('consultations', ConsultationController::class);
         Route::apiResource('laboratory-requests', LaboratoryRequestController::class);
         Route::post('laboratory-requests/{laboratory_request}/result', [LaboratoryRequestController::class, 'validateResult'])->name('laboratory-requests.result');
