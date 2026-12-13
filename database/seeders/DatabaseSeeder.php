@@ -2,9 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\Facility;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +18,42 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $facilities = Facility::factory()->count(2)->create();
+
+        $roles = [
+            'administrateur',
+            'médecin',
+            'infirmier',
+            'réceptionniste',
+            'laborantin',
+            'pharmacien',
+            'caissier',
+            'patient',
+        ];
+
+        foreach ($roles as $role) {
+            Role::findOrCreate($role);
+        }
+
+        $permissions = [
+            'facility.view',
+            'facility.manage',
+        ];
+
+        foreach ($permissions as $permission) {
+            Permission::findOrCreate($permission);
+        }
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+            'facility_id' => $facilities[0]->id,
+            'name' => 'Admin Demo',
+            'email' => 'admin@medicore.test',
+        ])->assignRole('administrateur');
+
+        User::factory()->create([
+            'facility_id' => $facilities[1]->id,
+            'name' => 'Médecin Demo',
+            'email' => 'medecin@medicore.test',
+        ])->assignRole('médecin');
     }
 }
