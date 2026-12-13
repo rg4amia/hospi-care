@@ -6,17 +6,19 @@ import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'MediCore AI';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) => {
+        const normalizedName = name.toLowerCase();
+
         switch (true) {
-            case name === 'welcome':
+            case normalizedName === 'welcome':
                 return null;
-            case name.startsWith('auth/'):
+            case normalizedName.startsWith('auth/'):
                 return AuthLayout;
-            case name.startsWith('settings/'):
+            case normalizedName.startsWith('settings/'):
                 return [AppLayout, SettingsLayout];
             default:
                 return AppLayout;
@@ -32,7 +34,7 @@ void createInertiaApp({
         );
     },
     progress: {
-        color: '#4B5563',
+        color: '#0878df',
     },
 });
 

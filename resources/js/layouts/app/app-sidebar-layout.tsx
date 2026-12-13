@@ -1,20 +1,21 @@
-import { AppContent } from '@/components/app-content';
-import { AppShell } from '@/components/app-shell';
-import { AppSidebar } from '@/components/app-sidebar';
-import { AppSidebarHeader } from '@/components/app-sidebar-header';
+import { usePage } from '@inertiajs/react';
+import { ClinicSidebar } from '@/components/clinic/clinic-sidebar';
+import { ClinicTopbar } from '@/components/clinic/clinic-topbar';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import type { AppLayoutProps } from '@/types';
 
-export default function AppSidebarLayout({
-    children,
-    breadcrumbs = [],
-}: AppLayoutProps) {
+export default function AppSidebarLayout({ children }: AppLayoutProps) {
+    const { sidebarOpen } = usePage().props;
+
     return (
-        <AppShell variant="sidebar">
-            <AppSidebar />
-            <AppContent variant="sidebar" className="min-w-0 overflow-x-clip">
-                <AppSidebarHeader breadcrumbs={breadcrumbs} />
-                {children}
-            </AppContent>
-        </AppShell>
+        <SidebarProvider defaultOpen={sidebarOpen}>
+            <ClinicSidebar />
+            <SidebarInset className="min-w-0 overflow-x-clip bg-background">
+                <ClinicTopbar />
+                <div className="mx-auto w-full max-w-[1600px] flex-1 p-4 md:p-6">
+                    {children}
+                </div>
+            </SidebarInset>
+        </SidebarProvider>
     );
 }

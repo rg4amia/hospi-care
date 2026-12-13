@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:#17324d; background:#f5f9fd; }
+* { box-sizing:border-box; }
+body { margin:0; min-width:320px; }
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+.card { background:white; border:1px solid #e6eef6; border-radius:16px; box-shadow:0 5px 22px rgba(20,75,130,.045); }
+.field { width:100%; border:1px solid #dce7f1; border-radius:10px; padding:10px 12px; background:#fff; color:#17324d; outline:none; }
+.field:focus { border-color:#1685e8; box-shadow:0 0 0 3px rgba(22,133,232,.10); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:10px; padding:9px 13px; font-size:13px; font-weight:650; transition:.15s; }
+.btn-primary { background:#0878df; color:white; box-shadow:0 4px 10px rgba(8,120,223,.18); }
+.btn-primary:hover { background:#0667c2; }
+.btn-soft { background:#edf6ff; color:#0868c9; }
+.btn-ghost { color:#58718a; background:transparent; }
+.btn-outline { border:1px solid #dce7f1; color:#34516d; background:white; }
+.badge { display:inline-flex; align-items:center; border-radius:999px; padding:4px 8px; font-size:11px; font-weight:700; white-space:nowrap; }
+.badge-green { color:#16845b; background:#e7f8f0; }
+.badge-orange { color:#b66a09; background:#fff4df; }
+.badge-red { color:#c33b43; background:#ffebec; }
+.badge-blue { color:#0868c9; background:#e8f3ff; }
+.sidebar-link { display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:#60758a; font-size:13px; font-weight:550; }
+.sidebar-link:hover { background:#f1f7fd; color:#0868c9; }
+.sidebar-link.active { color:#fff; background:#0878df; box-shadow:0 5px 12px rgba(8,120,223,.2); }
+.table-wrap { overflow:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { text-align:left; color:#7890a6; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; background:#f8fbfe; padding:12px 14px; }
+td { padding:13px 14px; border-top:1px solid #edf2f7; color:#38536d; }
+tr:hover td { background:#fbfdff; }
+.modal-backdrop { position:fixed; inset:0; z-index:60; background:rgba(12,35,58,.35); display:flex; align-items:center; justify-content:center; padding:20px; }
+.modal { width:min(560px,100%); max-height:90vh; overflow:auto; background:white; border-radius:18px; box-shadow:0 20px 70px rgba(9,39,70,.22); }
