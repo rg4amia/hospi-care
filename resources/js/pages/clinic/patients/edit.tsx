@@ -19,7 +19,7 @@ export default function PatientEdit({ patient }: ClinicPatientFormProps) {
                     description="Mettez à jour les informations administratives du dossier."
                     actions={
                         <Button asChild variant="outline">
-                            <Link href={patientsRoute()}>
+                            <Link href={clinicRoutes.patients()}>
                                 <ArrowLeft className="size-4" />
                                 Retour
                             </Link>

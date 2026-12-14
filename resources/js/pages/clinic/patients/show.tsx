@@ -76,7 +76,7 @@ export default function PatientShow({ patient, stats, recentAppointments, recent
                                 ))}
                             </div>
                             <Button asChild variant="outline" className="mt-4 w-full sm:w-auto">
-                                <Link href={appointments()}>Voir tous les rendez-vous</Link>
+                                <Link href={clinicRoutes.appointments()}>Voir tous les rendez-vous</Link>
                             </Button>
                         </Panel>
 

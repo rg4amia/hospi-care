@@ -37,7 +37,7 @@ export default function PatientCreate({ patient }: ClinicPatientFormProps) {
                         ))}
                     </div>
                     <div className="flex justify-end gap-2">
-                        <Button asChild variant="outline"><Link href={patientsRoute()}>Annuler</Link></Button>
+                        <Button asChild variant="outline"><Link href={clinicRoutes.patients()}>Annuler</Link></Button>
                         <Button><Save className="size-4" />Enregistrer</Button>
                     </div>
                 </Panel>
