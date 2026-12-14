@@ -18,14 +18,28 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string|null $phone
  * @property string|null $email
  * @property bool $is_active
+ * @property array<int, array{day: string, opening_time: string, closing_time: string, is_closed: bool}>|null $opening_hours
+ * @property array<int, array{date: string, label: string}>|null $holidays
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'code', 'address', 'phone', 'email', 'is_active'])]
+#[Fillable(['name', 'code', 'address', 'phone', 'email', 'is_active', 'opening_hours', 'holidays'])]
 class Facility extends Model
 {
     use HasFactory;
     use LogsActivity;
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+            'opening_hours' => 'array',
+            'holidays' => 'array',
+        ];
+    }
 
     /**
      * Get the activity log options for the model.

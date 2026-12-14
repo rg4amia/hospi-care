@@ -46,9 +46,15 @@ it('validates facility creation payload', function () {
     $response = $this->postJson('/api/v1/facilities', [
         'name' => '',
         'code' => '',
+        'opening_hours' => [
+            ['day' => 'Lundi', 'opening_time' => '8h', 'closing_time' => '17:00'],
+        ],
+        'holidays' => [
+            ['date' => 'not-a-date', 'label' => ''],
+        ],
     ]);
 
-    $response->assertUnprocessable()->assertJsonValidationErrors(['name', 'code']);
+    $response->assertUnprocessable()->assertJsonValidationErrors(['name', 'code', 'opening_hours.0.opening_time', 'holidays.0.date', 'holidays.0.label']);
 });
 
 it('creates a facility for an administrator and logs the activity', function () {

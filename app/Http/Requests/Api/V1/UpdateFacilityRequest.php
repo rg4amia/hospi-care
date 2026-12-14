@@ -29,6 +29,12 @@ class UpdateFacilityRequest extends FormRequest
             'phone' => ['nullable', 'string', 'max:50'],
             'email' => ['nullable', 'email', 'max:255'],
             'is_active' => ['sometimes', 'boolean'],
+            'opening_hours' => ['nullable', 'array'],
+            'opening_hours.*.day' => ['required_with:opening_hours', 'string', 'max:20'],
+            'opening_hours.*.opening_time' => ['nullable', 'date_format:H:i'],
+            'opening_hours.*.closing_time' => ['nullable', 'date_format:H:i'],
+            'opening_hours.*.is_closed' => ['sometimes', 'boolean'],
+            'holidays_text' => ['nullable', 'string'],
         ];
     }
 }

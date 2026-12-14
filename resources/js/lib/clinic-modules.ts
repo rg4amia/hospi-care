@@ -285,13 +285,13 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'administration',
-        href: clinicRoutes.notifications(),
+        href: '/clinic/administration',
         label: 'Administration',
         title: 'Administration',
-        description: 'Utilisateurs, rôles, services et paramètres.',
+        description: 'Horaires d’ouverture, jours fériés et paramètres du site.',
         icon: ShieldCheck,
         group: 'Système',
-        actionLabel: 'Nouvel utilisateur',
+        actionLabel: 'Configurer',
         columns: ['Nom', 'Email', 'Rôle', 'Statut'],
         rows: [
             ['Dr. Mehta', 'docteur@clinic.ci', 'Médecin', 'Actif'],

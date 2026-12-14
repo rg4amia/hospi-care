@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('phone')->nullable();
             $table->string('email')->nullable();
             $table->boolean('is_active')->default(true)->index();
+            $table->json('opening_hours')->nullable();
+            $table->json('holidays')->nullable();
             $table->timestamps();
         });
     }

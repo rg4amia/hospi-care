@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Clinic\AdministrationController;
 use App\Http\Controllers\Clinic\AdmissionsController;
 use App\Http\Controllers\Clinic\AppointmentsController;
 use App\Http\Controllers\Clinic\ConsultationsController;
@@ -34,6 +35,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('patients/{patient}/edit', [PatientsController::class, 'edit'])->name('patients.edit');
         Route::match(['put', 'patch'], 'patients/{patient}', [PatientsController::class, 'update'])->name('patients.update');
         Route::delete('patients/{patient}', [PatientsController::class, 'destroy'])->name('patients.destroy');
+
+        Route::get('administration', AdministrationController::class)->name('administration');
+        Route::put('administration/{facility}', [AdministrationController::class, 'update'])->name('administration.update');
 
         Route::get('appointments', [AppointmentsController::class, 'index'])->name('appointments');
         Route::get('appointments/create', [AppointmentsController::class, 'create'])->name('appointments.create');
