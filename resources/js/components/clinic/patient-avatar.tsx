@@ -5,7 +5,7 @@ export function PatientAvatar({
     name,
     className,
 }: {
-    name: string;
+    name?: string | null;
     className?: string;
     size?: 'sm' | 'md' | 'lg';
 }) {

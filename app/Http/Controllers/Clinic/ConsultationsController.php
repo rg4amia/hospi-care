@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Clinic;
 
+use App\Enums\ConsultationStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ConsultationResource;
 use App\Models\Consultation;
@@ -31,8 +32,18 @@ class ConsultationsController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        $statsQuery = clone $consultations;
+
+        $stats = [
+            'total' => $statsQuery->count(),
+            'inProgress' => (clone $statsQuery)->where('status', ConsultationStatus::EnCours->value)->count(),
+            'completed' => (clone $statsQuery)->where('status', ConsultationStatus::Terminee->value)->count(),
+            'urgent' => (clone $statsQuery)->where('status', ConsultationStatus::EnCours->value)->whereNotNull('diagnosis')->count(),
+        ];
+
         return Inertia::render('clinic/consultations/index', [
             'consultations' => ConsultationResource::collection($consultations),
+            'stats' => $stats,
             'filters' => $request->only(['search', 'status', 'facility_id']),
         ]);
     }

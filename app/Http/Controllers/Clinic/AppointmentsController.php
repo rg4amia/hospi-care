@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Clinic;
 
+use App\Enums\AppointmentStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AppointmentResource;
 use App\Models\Appointment;
@@ -16,7 +17,7 @@ class AppointmentsController extends Controller
     {
         $this->authorize('viewAny', Appointment::class);
 
-        $appointments = Appointment::query()
+        $appointmentQuery = Appointment::query()
             ->when($request->filled('search'), function ($query) use ($request): void {
                 $search = $request->string('search')->trim()->toString();
                 $query->where(function ($q) use ($search): void {
@@ -26,13 +27,23 @@ class AppointmentsController extends Controller
                 });
             })
             ->when($request->filled('status'), fn ($query) => $query->where('status', $request->string('status')->toString()))
-            ->when($request->filled('facility_id'), fn ($query) => $query->where('facility_id', $request->integer('facility_id')))
+            ->when($request->filled('facility_id'), fn ($query) => $query->where('facility_id', $request->integer('facility_id')));
+
+        $appointments = (clone $appointmentQuery)
             ->orderByDesc('scheduled_at')
             ->paginate(15)
             ->withQueryString();
 
+        $stats = [
+            'total' => (clone $appointmentQuery)->count(),
+            'confirmed' => (clone $appointmentQuery)->where('status', AppointmentStatus::Confirme->value)->count(),
+            'pending' => (clone $appointmentQuery)->where('status', AppointmentStatus::EnAttente->value)->count(),
+            'completed' => (clone $appointmentQuery)->where('status', AppointmentStatus::Termine->value)->count(),
+        ];
+
         return Inertia::render('clinic/appointments/index', [
             'appointments' => AppointmentResource::collection($appointments),
+            'stats' => $stats,
             'filters' => $request->only(['search', 'status', 'facility_id']),
         ]);
     }

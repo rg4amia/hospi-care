@@ -121,9 +121,15 @@ export type ClinicPatientShowProps = {
         queueEntries: number;
         documents: number;
     };
-    recentAppointments: ClinicAppointment[];
-    recentConsultations: ClinicConsultation[];
-    recentPrescriptions: ClinicPrescription[];
+    recentAppointments: {
+        data: ClinicAppointment[];
+    };
+    recentConsultations: {
+        data: ClinicConsultation[];
+    };
+    recentPrescriptions: {
+        data: ClinicPrescription[];
+    };
 };
 
 export type ClinicPatientIndexProps = {
@@ -151,7 +157,9 @@ export type ClinicConsultationShowProps = {
 };
 
 export type ClinicAppointmentsIndexProps = {
-    appointments: ClinicAppointment[];
+    appointments: {
+        data: ClinicAppointment[];
+    };
     stats: {
         total: number;
         confirmed: number;
@@ -161,7 +169,9 @@ export type ClinicAppointmentsIndexProps = {
 };
 
 export type ClinicQueueIndexProps = {
-    tickets: ClinicQueueTicket[];
+    tickets: {
+        data: ClinicQueueTicket[];
+    };
     stats: {
         waiting: number;
         called: number;
@@ -177,7 +187,9 @@ export type ClinicQueueDisplayProps = {
 };
 
 export type ClinicConsultationsIndexProps = {
-    consultations: ClinicConsultation[];
+    consultations: {
+        data: ClinicConsultation[];
+    };
     stats: {
         total: number;
         inProgress: number;

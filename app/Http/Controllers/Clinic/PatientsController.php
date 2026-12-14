@@ -5,10 +5,15 @@ namespace App\Http\Controllers\Clinic;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\StorePatientRequest;
 use App\Http\Requests\Api\V1\UpdatePatientRequest;
+use App\Http\Resources\AppointmentResource;
+use App\Http\Resources\ConsultationResource;
 use App\Http\Resources\PatientResource;
 use App\Http\Resources\PrescriptionResource;
+use App\Models\Appointment;
+use App\Models\Consultation;
 use App\Models\Patient;
 use App\Models\Prescription;
+use App\Models\QueueTicket;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -22,7 +27,7 @@ class PatientsController extends Controller
 
         $user = $request->user();
 
-        $patients = Patient::query()
+        $patientQuery = Patient::query()
             ->when($request->filled('search'), function ($query) use ($request): void {
                 $search = $request->string('search')->trim()->toString();
                 $query->where(function ($query) use ($search): void {
@@ -33,14 +38,24 @@ class PatientsController extends Controller
             })
             ->when($request->filled('status'), fn ($query) => $query->where('status', $request->string('status')->toString()))
             ->when($request->filled('facility_id'), fn ($query) => $query->where('facility_id', $request->integer('facility_id')))
-            ->when($user !== null && ! $user->hasRole('administrateur'), fn ($query) => $query->where('facility_id', $user->facility_id))
+            ->when($user !== null && ! $user->hasRole('administrateur'), fn ($query) => $query->where('facility_id', $user->facility_id));
+
+        $patients = (clone $patientQuery)
             ->orderBy('last_name')
             ->orderBy('first_name')
             ->paginate(15)
             ->withQueryString();
 
+        $stats = [
+            'total' => (clone $patientQuery)->count(),
+            'active' => (clone $patientQuery)->where('status', 'Actif')->count(),
+            'waitingVerification' => (clone $patientQuery)->where('status', 'À vérifier')->count(),
+            'today' => (clone $patientQuery)->whereDate('created_at', now()->toDateString())->count(),
+        ];
+
         return Inertia::render('clinic/patients/index', [
             'patients' => PatientResource::collection($patients),
+            'stats' => $stats,
             'filters' => $request->only(['search', 'status', 'facility_id']),
         ]);
     }
@@ -52,7 +67,26 @@ class PatientsController extends Controller
 
         $patient->setAttribute('duplicate_candidates', $this->duplicateCandidatesFor($patient, $request->user()?->facility_id));
 
-        $prescriptions = Prescription::query()
+        $stats = [
+            'appointments' => Appointment::query()->where('patient_id', $patient->id)->count(),
+            'consultations' => Consultation::query()->where('patient_id', $patient->id)->count(),
+            'queueEntries' => QueueTicket::query()->where('patient_id', $patient->id)->count(),
+            'documents' => Prescription::query()->where('patient_id', $patient->id)->count(),
+        ];
+
+        $recentAppointments = Appointment::query()
+            ->where('patient_id', $patient->id)
+            ->latest('scheduled_at')
+            ->limit(5)
+            ->get();
+
+        $recentConsultations = Consultation::query()
+            ->where('patient_id', $patient->id)
+            ->latest('consulted_at')
+            ->limit(5)
+            ->get();
+
+        $recentPrescriptions = Prescription::query()
             ->with('items')
             ->where('patient_id', $patient->id)
             ->latest('prescribed_at')
@@ -61,7 +95,10 @@ class PatientsController extends Controller
 
         return Inertia::render('clinic/patients/show', [
             'patient' => new PatientResource($patient),
-            'recent_prescriptions' => PrescriptionResource::collection($prescriptions),
+            'stats' => $stats,
+            'recentAppointments' => AppointmentResource::collection($recentAppointments),
+            'recentConsultations' => ConsultationResource::collection($recentConsultations),
+            'recentPrescriptions' => PrescriptionResource::collection($recentPrescriptions),
         ]);
     }
 
@@ -116,6 +153,40 @@ class PatientsController extends Controller
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Patient supprimé avec succès.']);
 
         return to_route('clinic.patients');
+    }
+
+    private function duplicateCandidatesFor(Patient $patient, ?int $facilityId): array
+    {
+        return Patient::query()
+            ->whereKeyNot($patient->id)
+            ->when($facilityId !== null, fn ($query) => $query->where('facility_id', $facilityId))
+            ->where(function ($query) use ($patient): void {
+                $query->where('patient_number', $patient->patient_number)
+                    ->orWhere(function ($query) use ($patient): void {
+                        $query->whereRaw('lower(first_name) = ?', [mb_strtolower($patient->first_name)])
+                            ->whereRaw('lower(last_name) = ?', [mb_strtolower($patient->last_name)]);
+                    })
+                    ->orWhere(function ($query) use ($patient): void {
+                        if ($patient->phone === null) {
+                            $query->whereRaw('0 = 1');
+
+                            return;
+                        }
+
+                        $query->where('phone', $patient->phone);
+                    });
+            })
+            ->orderBy('last_name')
+            ->orderBy('first_name')
+            ->limit(5)
+            ->get(['id', 'patient_number', 'first_name', 'last_name', 'phone'])
+            ->map(fn (Patient $candidate): array => [
+                'id' => $candidate->id,
+                'patient_number' => $candidate->patient_number,
+                'name' => trim($candidate->first_name.' '.$candidate->last_name),
+                'phone' => $candidate->phone,
+            ])
+            ->all();
     }
 
     private function abortIfCrossFacility(Request $request, Patient $patient): void

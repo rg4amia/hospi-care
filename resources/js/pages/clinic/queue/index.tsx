@@ -9,6 +9,7 @@ import type { ClinicQueueIndexProps } from '@/types/clinic';
 import clinicRoutes from '@/routes/clinic';
 
 export default function QueueIndex({ tickets, stats }: ClinicQueueIndexProps) {
+    const ticketItems = tickets.data;
     return (
         <>
             <Head title="File d’attente" />
@@ -27,7 +28,7 @@ export default function QueueIndex({ tickets, stats }: ClinicQueueIndexProps) {
                 <Panel title="Tickets" contentClassName="overflow-x-auto">
                     <table className="w-full text-sm">
                         <thead><tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground"><th className="px-3 py-3">Ticket</th><th className="px-3 py-3">Patient</th><th className="px-3 py-3">Service</th><th className="px-3 py-3">Arrivée</th><th className="px-3 py-3">Attente</th><th className="px-3 py-3">Statut</th></tr></thead>
-                        <tbody>{tickets.map((ticket) => (<tr key={ticket.id} className="border-b last:border-b-0"><td className="px-3 py-4 font-medium text-foreground">{ticket.ticket}</td><td className="px-3 py-4 text-muted-foreground">{ticket.patientName}</td><td className="px-3 py-4 text-muted-foreground">{ticket.service}</td><td className="px-3 py-4 text-muted-foreground">{ticket.arrivalTime}</td><td className="px-3 py-4 text-muted-foreground">{ticket.waitingTime}</td><td className="px-3 py-4"><StatusBadge label={ticket.status} /></td></tr>))}</tbody>
+                        <tbody>{ticketItems.map((ticket) => (<tr key={ticket.id} className="border-b last:border-b-0"><td className="px-3 py-4 font-medium text-foreground">{ticket.ticket}</td><td className="px-3 py-4 text-muted-foreground">{ticket.patientName}</td><td className="px-3 py-4 text-muted-foreground">{ticket.service}</td><td className="px-3 py-4 text-muted-foreground">{ticket.arrivalTime}</td><td className="px-3 py-4 text-muted-foreground">{ticket.waitingTime}</td><td className="px-3 py-4"><StatusBadge label={ticket.status} /></td></tr>))}</tbody>
                     </table>
                 </Panel>
             </div>

@@ -12,21 +12,24 @@ type Notification = {
 };
 
 type NotificationsIndexProps = {
-    notifications: Notification[];
+    notifications: {
+        data: Notification[];
+    };
     filters: Record<string, never>;
 };
 
 export default function NotificationsIndex({ notifications }: NotificationsIndexProps) {
+    const notificationItems = notifications.data;
     return (
         <>
             <Head title="Notifications" />
             <div className="grid gap-6">
                 <PageHeader title="Notifications" description="Consultez les alertes et rappels récents." />
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    <StatCard label="Notifications" value={notifications.length} icon={Bell} />
+                    <StatCard label="Notifications" value={notificationItems.length} icon={Bell} />
                 </div>
                 <Panel title="Notifications" contentClassName="space-y-3">
-                    {notifications.map((item) => (
+                    {notificationItems.map((item) => (
                         <div key={item.id} className="rounded-xl border p-4">
                             <p className="font-semibold">{item.title ?? item.message ?? 'Notification'}</p>
                             <p className="text-sm text-muted-foreground">{item.message ?? '—'}</p>

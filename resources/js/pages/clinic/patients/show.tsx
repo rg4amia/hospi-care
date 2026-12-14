@@ -10,6 +10,9 @@ import type { ClinicPatientShowProps } from '@/types/clinic';
 import clinicRoutes from '@/routes/clinic';
 
 export default function PatientShow({ patient, stats, recentAppointments, recentConsultations, recentPrescriptions }: ClinicPatientShowProps) {
+    const recentAppointmentItems = recentAppointments.data;
+    const recentConsultationItems = recentConsultations.data;
+    const recentPrescriptionItems = recentPrescriptions.data;
     return (
         <>
             <Head title={patient.name} />
@@ -66,7 +69,7 @@ export default function PatientShow({ patient, stats, recentAppointments, recent
 
                 <div className="grid gap-6 xl:grid-cols-2">
                     <Panel title="Derniers rendez-vous" contentClassName="space-y-3">
-                        {recentAppointments.map((item) => (
+                        {recentAppointmentItems.map((item) => (
                             <div key={item.id} className="rounded-xl border p-4">
                                 <p className="font-semibold text-foreground">{item.reference}</p>
                                 <p className="text-sm text-muted-foreground">{item.reason}</p>
@@ -80,7 +83,7 @@ export default function PatientShow({ patient, stats, recentAppointments, recent
                     </Panel>
 
                     <Panel title="Dernières consultations" contentClassName="space-y-3">
-                        {recentConsultations.map((item) => (
+                        {recentConsultationItems.map((item) => (
                             <div key={item.id} className="rounded-xl border p-4">
                                 <p className="font-semibold text-foreground">{item.reference}</p>
                                 <p className="text-sm text-muted-foreground">{item.reason}</p>
@@ -95,12 +98,12 @@ export default function PatientShow({ patient, stats, recentAppointments, recent
                 </div>
 
                 <Panel title="Ordonnances récentes" contentClassName="space-y-3">
-                    {recentPrescriptions.length > 0 ? (
-                        recentPrescriptions.map((item) => (
+                    {recentPrescriptionItems.length > 0 ? (
+                        recentPrescriptionItems.map((item) => (
                             <div key={item.id} className="rounded-xl border p-4">
                                 <p className="font-semibold text-foreground">{item.reference ?? `Ordonnance #${item.id}`}</p>
                                 <p className="text-sm text-muted-foreground">{item.diagnosis ?? 'Diagnostic non renseigné'}</p>
-                                <p className="text-sm text-muted-foreground">{item.prescribedAt ?? 'Date de prescription non renseignée'}</p>
+                                <p className="text-sm text-muted-foreground">{item.prescribed_at ?? 'Date de prescription non renseignée'}</p>
                                 <StatusBadge label={item.status ?? 'Brouillon'} />
                             </div>
                         ))

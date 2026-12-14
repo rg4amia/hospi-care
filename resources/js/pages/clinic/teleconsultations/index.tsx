@@ -12,21 +12,24 @@ type Teleconsultation = {
 };
 
 type TeleconsultationsIndexProps = {
-    teleconsultations: Teleconsultation[];
+    teleconsultations: {
+        data: Teleconsultation[];
+    };
     filters: Record<string, never>;
 };
 
 export default function TeleconsultationsIndex({ teleconsultations }: TeleconsultationsIndexProps) {
+    const teleconsultationItems = teleconsultations.data;
     return (
         <>
             <Head title="Téléconsultation" />
             <div className="grid gap-6">
                 <PageHeader title="Téléconsultation" description="Consultez les sessions vidéo et les salles d’attente virtuelles." />
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    <StatCard label="Sessions" value={teleconsultations.length} icon={Video} />
+                    <StatCard label="Sessions" value={teleconsultationItems.length} icon={Video} />
                 </div>
                 <Panel title="Sessions" contentClassName="space-y-3">
-                    {teleconsultations.map((item) => (
+                    {teleconsultationItems.map((item) => (
                         <div key={item.id} className="rounded-xl border p-4">
                             <p className="font-semibold">{item.reference ?? item.id}</p>
                             <p className="text-sm text-muted-foreground">{item.patientName ?? 'Patient'}</p>

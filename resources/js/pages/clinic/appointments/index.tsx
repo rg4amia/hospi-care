@@ -9,6 +9,7 @@ import type { ClinicAppointmentsIndexProps } from '@/types/clinic';
 import clinicRoutes from '@/routes/clinic';
 
 export default function AppointmentsIndex({ appointments, stats }: ClinicAppointmentsIndexProps) {
+    const appointmentItems = appointments.data;
     return (
         <>
             <Head title="Rendez-vous" />
@@ -40,7 +41,7 @@ export default function AppointmentsIndex({ appointments, stats }: ClinicAppoint
                                 <th className="px-3 py-3">Référence</th><th className="px-3 py-3">Patient</th><th className="px-3 py-3">Médecin</th><th className="px-3 py-3">Spécialité</th><th className="px-3 py-3">Créneau</th><th className="px-3 py-3">Statut</th>
                             </tr>
                         </thead>
-                        <tbody>{appointments.map((item) => (<tr key={item.id} className="border-b last:border-b-0"><td className="px-3 py-4 font-medium text-foreground">{item.reference}</td><td className="px-3 py-4 text-muted-foreground">{item.patientName}</td><td className="px-3 py-4 text-muted-foreground">{item.doctorName}</td><td className="px-3 py-4 text-muted-foreground">{item.specialty}</td><td className="px-3 py-4 text-muted-foreground">{item.scheduledAt}</td><td className="px-3 py-4"><StatusBadge label={item.status} /></td></tr>))}</tbody>
+                        <tbody>{appointmentItems.map((item) => (<tr key={item.id} className="border-b last:border-b-0"><td className="px-3 py-4 font-medium text-foreground">{item.reference}</td><td className="px-3 py-4 text-muted-foreground">{item.patientName}</td><td className="px-3 py-4 text-muted-foreground">{item.doctorName}</td><td className="px-3 py-4 text-muted-foreground">{item.specialty}</td><td className="px-3 py-4 text-muted-foreground">{item.scheduledAt}</td><td className="px-3 py-4"><StatusBadge label={item.status} /></td></tr>))}</tbody>
                     </table>
                 </Panel>
             </div>

@@ -13,21 +13,24 @@ type Insurance = {
 };
 
 type InsurancesIndexProps = {
-    insurances: Insurance[];
+    insurances: {
+        data: Insurance[];
+    };
     filters: Record<string, never>;
 };
 
 export default function InsurancesIndex({ insurances }: InsurancesIndexProps) {
+    const insuranceItems = insurances.data;
     return (
         <>
             <Head title="Assurances" />
             <div className="grid gap-6">
                 <PageHeader title="Assurances" description="Suivez les assureurs et les taux de prise en charge." />
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    <StatCard label="Assurances" value={insurances.length} icon={ShieldCheck} />
+                    <StatCard label="Assurances" value={insuranceItems.length} icon={ShieldCheck} />
                 </div>
                 <Panel title="Assureurs" contentClassName="space-y-3">
-                    {insurances.map((item) => (
+                    {insuranceItems.map((item) => (
                         <div key={item.id} className="rounded-xl border p-4">
                             <p className="font-semibold">{item.name ?? item.provider ?? 'Assureur'}</p>
                             <p className="text-sm text-muted-foreground">{item.coverageRate ?? '—'}</p>
