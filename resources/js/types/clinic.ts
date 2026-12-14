@@ -127,7 +127,9 @@ export type ClinicPatientShowProps = {
 };
 
 export type ClinicPatientIndexProps = {
-    patients: ClinicPatient[];
+    patients: {
+        data: ClinicPatient[];
+    };
     stats: {
         total: number;
         active: number;

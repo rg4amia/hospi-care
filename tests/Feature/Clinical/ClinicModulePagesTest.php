@@ -43,7 +43,7 @@ it('renders the patients clinic page with expected inertia data', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('clinic/patients/index')
-            ->has('patients'));
+            ->has('patients.data', 1));
 });
 
 it('renders the patients create page', function () {

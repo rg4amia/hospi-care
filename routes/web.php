@@ -48,6 +48,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('appointments/{appointment}', [AppointmentsController::class, 'destroy'])->name('appointments.destroy');
 
         Route::get('queue', [QueueController::class, 'index'])->name('queue');
+        Route::get('queue/display', [QueueController::class, 'display'])->name('queue.display');
         Route::get('consultations', [ConsultationsController::class, 'index'])->name('consultations');
         Route::get('consultations/create', [ConsultationsController::class, 'create'])->name('consultations.create');
         Route::post('consultations', [ConsultationsController::class, 'store'])->name('consultations.store');
@@ -73,3 +74,5 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('nursing-cares', [NursingCaresController::class, 'index'])->name('nursing-cares');
     });
 });
+
+require __DIR__.'/settings.php';
