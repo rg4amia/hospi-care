@@ -75,7 +75,7 @@ class AnalyticsService
 
         $active = $this->baseQuery(Hospitalization::query(), $facilityId)->where('status', HospitalizationStatus::EnCours)->count();
 
-        return round(($active / $totalHospitalizations) * 100, 1);
+        return (float) round(($active / $totalHospitalizations) * 100, 1);
     }
 
     private function satisfactionRate(int|string|null $facilityId): float
@@ -86,7 +86,7 @@ class AnalyticsService
         }
 
         $satisfied = $this->baseQuery(Appointment::query(), $facilityId)
-            ->where('status', AppointmentStatus::Terminee)
+            ->where('status', AppointmentStatus::Termine)
             ->count();
 
         return round(($satisfied / $totalAppointments) * 100, 1);

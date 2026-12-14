@@ -1,7 +1,8 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight, FileText, HeartPulse, LayoutDashboard, Users } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { clinicModules } from '@/lib/clinic-modules';
 import { dashboard } from '@/routes';
 import clinical from '@/routes/clinical';
 import type { BreadcrumbItem } from '@/types';
@@ -14,29 +15,6 @@ const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Clinical',
         href: clinical.index(),
-    },
-];
-
-const modules = [
-    {
-        title: 'Patients',
-        description: 'Dossiers patients, recherche, doublons et identité clinique.',
-        icon: Users,
-    },
-    {
-        title: 'Appointments',
-        description: 'Disponibilités, réservation, confirmation et reprogrammation.',
-        icon: LayoutDashboard,
-    },
-    {
-        title: 'Consultations',
-        description: 'Notes médicales, diagnostic, traitement et suivi du soin.',
-        icon: HeartPulse,
-    },
-    {
-        title: 'Documents',
-        description: 'Examens, ordonnances, pièces jointes et traçabilité.',
-        icon: FileText,
     },
 ];
 
@@ -55,8 +33,9 @@ export default function Clinical() {
                             Socle fonctionnel du parcours patient
                         </h1>
                         <p className="max-w-3xl text-sm text-muted-foreground">
-                            Cette page de départ rassemble les premiers domaines du produit :
-                            patients, rendez-vous, consultations et documents.
+                            Les modules métier sont branchés sur les vraies routes Inertia et
+                            renvoient désormais vers les écrans dédiés au lieu de jeux de données
+                            fictifs.
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-3">
@@ -70,8 +49,8 @@ export default function Clinical() {
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                    {modules.map((item) => (
-                        <Card key={item.title}>
+                    {clinicModules.map((item) => (
+                        <Card key={item.slug}>
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2 text-base">
                                     <item.icon className="size-4 text-primary" />
@@ -79,10 +58,14 @@ export default function Clinical() {
                                 </CardTitle>
                                 <CardDescription>{item.description}</CardDescription>
                             </CardHeader>
-                            <CardContent>
-                                <p className="text-sm text-muted-foreground">
-                                    Squelette prêt pour les écrans métier et les flux validés.
-                                </p>
+                            <CardContent className="flex items-center justify-between gap-3">
+                                <div className="space-y-1 text-sm text-muted-foreground">
+                                    <p>{item.group}</p>
+                                    <p>{item.actionLabel}</p>
+                                </div>
+                                <Button asChild variant="outline" size="sm">
+                                    <Link href={item.href}>Ouvrir</Link>
+                                </Button>
                             </CardContent>
                         </Card>
                     ))}

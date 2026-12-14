@@ -87,13 +87,13 @@ class TeleconsultationController extends Controller
             ->where('facility_id', $facilityId)
             ->where('doctor_id', $doctorId)
             ->when($ignoreId !== null, fn ($q) => $q->whereKeyNot($ignoreId))
-            ->where(function ($q) use ($start, $end): void {
-                $q->whereBetween('scheduled_at', [$start, $end])
-                    ->orWhere(function ($q) use ($start): void {
-                        $q->where('scheduled_at', '<=', $start)->whereRaw('DATE_ADD(scheduled_at, INTERVAL duration_minutes MINUTE) > ?', [$start]);
-                    });
-            })
-            ->exists();
+            ->get()
+            ->contains(function (Teleconsultation $teleconsultation) use ($start, $end): bool {
+                $existingStart = Carbon::parse($teleconsultation->scheduled_at);
+                $existingEnd = $existingStart->copy()->addMinutes($teleconsultation->duration_minutes);
+
+                return $existingStart->lt($end) && $existingEnd->gt($start);
+            });
 
         if ($conflict) {
             abort(422, 'Créneau déjà réservé.');

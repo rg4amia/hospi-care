@@ -7,6 +7,7 @@ use App\Models\Patient;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
 
@@ -43,6 +44,7 @@ it('forbids unauthorized users', function () {
 
 it('validates insurance payloads', function () {
     $facility = Facility::factory()->create();
+    Role::findOrCreate('caissier');
     $user = User::factory()->create(['facility_id' => $facility->id]);
     $user->assignRole('caissier');
 
@@ -58,6 +60,7 @@ it('validates insurance payloads', function () {
 
 it('creates insurances', function () {
     $facility = Facility::factory()->create();
+    Role::findOrCreate('caissier');
     $user = User::factory()->create(['facility_id' => $facility->id]);
     $user->assignRole('caissier');
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
@@ -70,7 +73,7 @@ it('creates insurances', function () {
         'policy_number' => 'POL-2026-0001',
         'coverage_rate' => 80,
         'estimated_amount' => 15000,
-        'status' => InsuranceStatus::Actif->value,
+        'status' => InsuranceStatus::Validee->value,
         'valid_from' => now()->toDateString(),
         'valid_until' => now()->addYear()->toDateString(),
     ];
@@ -89,7 +92,9 @@ it('creates insurances', function () {
 
 it('lists insurances with filters', function () {
     $facility = Facility::factory()->create();
+    Role::findOrCreate('caissier');
     $user = User::factory()->create(['facility_id' => $facility->id]);
+    $user->assignRole('caissier');
     Sanctum::actingAs($user);
 
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
@@ -99,10 +104,10 @@ it('lists insurances with filters', function () {
         'patient_id' => $patient->id,
         'provider_name' => 'Sonatel Care',
         'policy_number' => 'POL-SEARCH-1',
-        'status' => InsuranceStatus::Actif,
+        'status' => InsuranceStatus::Validee,
     ]);
 
-    $this->getJson('/api/v1/insurances?search=Sonatel&status='.InsuranceStatus::Actif->value)
+    $this->getJson('/api/v1/insurances?search=Sonatel&status='.InsuranceStatus::Validee->value)
         ->assertOk()
         ->assertJsonCount(1, 'data');
 });

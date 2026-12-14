@@ -14,10 +14,9 @@ class AnalyticsController extends Controller
 
     public function index(AnalyticsIndexRequest $request): AnalyticsResource
     {
+        $analytics = $this->analyticsService->forUser($request->user(), $request->validated());
         $this->authorize('viewAny', User::class);
 
-        return new AnalyticsResource(
-            $this->analyticsService->forUser($request->user(), $request->validated())
-        );
+        return new AnalyticsResource($analytics);
     }
 }

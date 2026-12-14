@@ -10,6 +10,7 @@ use App\Models\Prescription;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
 
@@ -61,6 +62,8 @@ it('lists nursing cares with search and status filters within the facility', fun
 });
 
 it('validates nursing care creation payload', function () {
+    $facility = Facility::factory()->create();
+    Role::findOrCreate('infirmier');
     $user = User::factory()->create(['facility_id' => $facility->id]);
     $user->assignRole('infirmier');
     Sanctum::actingAs($user);
@@ -75,12 +78,14 @@ it('validates nursing care creation payload', function () {
 
 it('creates a nursing care and stores the authenticated facility', function () {
     $facility = Facility::factory()->create();
+    Role::findOrCreate('infirmier');
     $patient = Patient::factory()->for($facility)->create();
     $consultation = Consultation::factory()->for($facility)->create(['patient_id' => $patient->id, 'doctor_id' => User::factory()->for($facility)->create()->id]);
     $admission = Admission::factory()->for($facility)->create(['patient_id' => $patient->id]);
     $prescriber = User::factory()->for($facility)->create();
     $prescription = Prescription::factory()->for($facility)->create(['patient_id' => $patient->id, 'prescriber_id' => $prescriber->id]);
     $user = User::factory()->for($facility)->create();
+    $user->assignRole('infirmier');
 
     Sanctum::actingAs($user);
 

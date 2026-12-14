@@ -20,7 +20,9 @@ it('rejects unauthenticated analytics requests', function () {
 it('returns not found for analytics from another facility', function () {
     $facility = Facility::factory()->create();
     $otherFacility = Facility::factory()->create();
+    Role::findOrCreate('médecin');
     $user = User::factory()->create(['facility_id' => $facility->id]);
+    $user->syncRoles(['médecin']);
     Sanctum::actingAs($user);
 
     $this->getJson('/api/v1/analytics?facility_id='.$otherFacility->id)->assertNotFound();
@@ -38,8 +40,8 @@ it('forbids users without analytics access', function () {
 
 it('validates analytics filters', function () {
     $facility = Facility::factory()->create();
-    $user = User::factory()->create(['facility_id' => $facility->id]);
     Role::findOrCreate('médecin');
+    $user = User::factory()->create(['facility_id' => $facility->id]);
     $user->syncRoles(['médecin']);
     Sanctum::actingAs($user);
 
@@ -68,7 +70,7 @@ it('returns structured analytics indicators for the authenticated facility', fun
         'facility_id' => $facility->id,
         'patient_id' => $patient->id,
         'provider_id' => $doctor->id,
-        'status' => AppointmentStatus::Terminee,
+        'status' => AppointmentStatus::Termine,
     ]);
 
     Hospitalization::factory()->create([
@@ -97,6 +99,6 @@ it('returns structured analytics indicators for the authenticated facility', fun
         ->assertJsonPath('data.scope.facility_id', $facility->id)
         ->assertJsonPath('data.indicators.consultations', 1)
         ->assertJsonPath('data.indicators.new_patients', 1)
-        ->assertJsonPath('data.indicators.occupancy_rate', 100.0)
-        ->assertJsonPath('data.indicators.satisfaction_rate', 100.0);
+        ->assertJsonPath('data.indicators.occupancy_rate', 100)
+        ->assertJsonPath('data.indicators.satisfaction_rate', 100);
 });

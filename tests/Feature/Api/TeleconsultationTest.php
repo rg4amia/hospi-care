@@ -6,6 +6,7 @@ use App\Models\Patient;
 use App\Models\Teleconsultation;
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;
+use Spatie\Permission\Models\Role;
 
 it('rejects unauthenticated teleconsultation requests', function () {
     $this->getJson('/api/v1/teleconsultations')->assertUnauthorized();
@@ -47,6 +48,7 @@ it('forbids unauthorized users', function () {
 
 it('validates teleconsultation creation payload', function () {
     $facility = Facility::factory()->create();
+    Role::findOrCreate('médecin');
     $user = User::factory()->create(['facility_id' => $facility->id]);
     $user->assignRole('médecin');
     Sanctum::actingAs($user);
@@ -65,6 +67,7 @@ it('validates teleconsultation creation payload', function () {
 
 it('rejects a conflicting schedule', function () {
     $facility = Facility::factory()->create();
+    Role::findOrCreate('médecin');
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
     $doctor = User::factory()->create(['facility_id' => $facility->id]);
     $user = User::factory()->create(['facility_id' => $facility->id]);
@@ -93,6 +96,7 @@ it('rejects a conflicting schedule', function () {
 
 it('creates a teleconsultation successfully', function () {
     $facility = Facility::factory()->create();
+    Role::findOrCreate('médecin');
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
     $doctor = User::factory()->create(['facility_id' => $facility->id]);
     $user = User::factory()->create(['facility_id' => $facility->id]);

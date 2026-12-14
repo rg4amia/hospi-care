@@ -7,6 +7,7 @@ use App\Models\Patient;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
+use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
 
@@ -46,6 +47,7 @@ it('forbids unauthorized users', function () {
 
 it('validates home visit payloads', function () {
     $facility = Facility::factory()->create();
+    Role::findOrCreate('médecin');
     $doctor = User::factory()->create(['facility_id' => $facility->id]);
     $doctor->assignRole('médecin');
 
@@ -61,7 +63,9 @@ it('validates home visit payloads', function () {
 
 it('creates home visits', function () {
     $facility = Facility::factory()->create();
+    Role::findOrCreate('médecin');
     $doctor = User::factory()->create(['facility_id' => $facility->id]);
+    $doctor->assignRole('médecin');
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
 
     Sanctum::actingAs($doctor);
