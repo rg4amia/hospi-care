@@ -24,7 +24,7 @@ export default function PatientShow({ patient, stats, recentAppointments, recent
                                 <Link href={clinicRoutes.patients()}>Retour à la liste</Link>
                             </Button>
                             <Button asChild>
-                                <Link href={patientsRoute()}>
+                                <Link href={clinicRoutes.patients()}>
                                     <UserPlus className="size-4" />
                                     Modifier
                                 </Link>

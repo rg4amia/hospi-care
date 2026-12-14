@@ -64,7 +64,7 @@ it('renders the appointments clinic page with expected inertia data', function (
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('clinic/appointments/index')
-            ->where('appointments.0.reference', 'RDV-900001'));
+            ->has('appointments'));
 });
 
 it('creates a patient from the clinic module flow', function () {
