@@ -37,6 +37,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::post('patients/{patient}/card', [PatientCardTokenController::class, 'store'])->name('patients.card.store');
         Route::delete('patients/{patient}/card', [PatientCardTokenController::class, 'destroy'])->name('patients.card.destroy');
         Route::apiResource('appointments', AppointmentController::class);
+        Route::post('prescriptions/{prescription}/dispense', [PharmacyController::class, 'dispense'])->name('prescriptions.dispense');
         Route::apiResource('queue-tickets', QueueTicketController::class);
         Route::apiResource('admissions', AdmissionController::class);
         Route::apiResource('hospitalizations', HospitalizationController::class);

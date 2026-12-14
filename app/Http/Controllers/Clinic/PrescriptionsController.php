@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Clinic;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PrescriptionResource;
+use App\Models\Medication;
 use App\Models\Prescription;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -30,8 +31,24 @@ class PrescriptionsController extends Controller
 
         $this->abortIfCrossFacility($request, $prescription);
 
+        $medications = Medication::query()
+            ->where('facility_id', $prescription->facility_id)
+            ->withSum('batches as available_stock', 'quantity_remaining')
+            ->orderBy('name')
+            ->get(['id', 'name', 'code', 'unit', 'strength'])
+            ->map(fn (Medication $medication): array => [
+                'id' => $medication->id,
+                'name' => $medication->name,
+                'code' => $medication->code,
+                'unit' => $medication->unit,
+                'strength' => $medication->strength,
+                'available_stock' => (int) $medication->available_stock,
+            ])
+            ->all();
+
         return Inertia::render('clinic/prescriptions/show', [
-            'prescription' => new PrescriptionResource($prescription->loadMissing(['patient', 'prescriber', 'items'])),
+            'prescription' => (new PrescriptionResource($prescription->loadMissing(['patient', 'prescriber', 'items'])))->resolve($request),
+            'medications' => $medications,
         ]);
     }
 
@@ -49,7 +66,7 @@ class PrescriptionsController extends Controller
             'prescription' => $prescription,
         ]);
 
-        return $pdf->download($prescription->reference . '.pdf');
+        return $pdf->download($prescription->reference.'.pdf');
     }
 
     private function abortIfCrossFacility(Request $request, Prescription $prescription): void

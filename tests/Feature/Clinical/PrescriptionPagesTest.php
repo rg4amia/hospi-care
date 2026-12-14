@@ -1,9 +1,11 @@
 <?php
 
 use App\Models\Facility;
+use App\Models\Medication;
 use App\Models\Patient;
 use App\Models\Prescription;
 use App\Models\PrescriptionItem;
+use App\Models\StockBatch;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -38,6 +40,17 @@ it('renders the prescription detail page with items and pdf link', function () {
     $user = User::factory()->create(['facility_id' => $facility->id]);
     $user->assignRole('médecin');
 
+    $medication = Medication::factory()->create([
+        'facility_id' => $facility->id,
+        'name' => 'Amlodipine 5 mg',
+    ]);
+
+    StockBatch::factory()->create([
+        'facility_id' => $facility->id,
+        'medication_id' => $medication->id,
+        'quantity_remaining' => 24,
+    ]);
+
     $prescription = Prescription::factory()->create([
         'facility_id' => $facility->id,
         'patient_id' => $patient->id,
@@ -60,6 +73,7 @@ it('renders the prescription detail page with items and pdf link', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('clinic/prescriptions/show')
             ->has('prescription.items', 1)
+            ->has('medications', 1)
             ->where('prescription.reference', 'ORD-DETAIL-001'));
 });
 

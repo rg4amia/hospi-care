@@ -1,13 +1,72 @@
-import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, Download, FileText } from 'lucide-react';
+import { Form, Head, Link } from '@inertiajs/react';
+import { useState, type FormEvent } from 'react';
+import { ArrowLeft, Download, FileText, LoaderCircle, Package } from 'lucide-react';
+import pharmacyController from '@/actions/App/Http/Controllers/Api/V1/PharmacyController';
 import { PageHeader } from '@/components/clinic/page-header';
 import { Panel } from '@/components/clinic/panel';
 import { StatusBadge } from '@/components/clinic/status-badge';
 import { Button } from '@/components/ui/button';
-import type { ClinicPrescriptionShowProps } from '@/types/clinic';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import type { ClinicMedicationStock, ClinicPrescriptionShowProps } from '@/types/clinic';
 import clinicRoutes from '@/routes/clinic';
 
-export default function PrescriptionShow({ prescription }: ClinicPrescriptionShowProps) {
+function findMatchingMedicationId(itemMedication: string, medications: ClinicMedicationStock[]): string {
+    const lowerMedication = itemMedication.toLowerCase();
+    const match = medications.find((medication) => lowerMedication.includes(medication.name.toLowerCase()));
+
+    return match ? String(match.id) : '';
+}
+
+export default function PrescriptionShow({ prescription: initialPrescription, medications }: ClinicPrescriptionShowProps) {
+    const [prescription, setPrescription] = useState(initialPrescription);
+    const [successMessage, setSuccessMessage] = useState<string | null>(null);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const [submitting, setSubmitting] = useState(false);
+
+    const isDelivered = prescription.status === 'Délivrée';
+
+    async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+        event.preventDefault();
+
+        if (isDelivered) {
+            return;
+        }
+
+        setSubmitting(true);
+        setErrorMessage(null);
+        setSuccessMessage(null);
+
+        const formData = new FormData(event.currentTarget);
+
+        try {
+            const response = await fetch(pharmacyController.dispense.url({ prescription: prescription.id }), {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                body: formData,
+                credentials: 'same-origin',
+            });
+
+            const payload = await response.json().catch(() => null);
+
+            if (!response.ok) {
+                setErrorMessage(payload?.message ?? 'La délivrance a échoué.');
+                return;
+            }
+
+            setPrescription(payload.data);
+            setSuccessMessage('Ordonnance délivrée avec succès.');
+        } catch {
+            setErrorMessage('Impossible de contacter le service de délivrance.');
+        } finally {
+            setSubmitting(false);
+        }
+    }
+
     return (
         <>
             <Head title={prescription.reference ?? 'Ordonnance'} />
@@ -60,16 +119,76 @@ export default function PrescriptionShow({ prescription }: ClinicPrescriptionSho
                     )}
                 </Panel>
 
-                <Panel title="Délivrance" contentClassName="space-y-3">
-                    <p className="text-sm text-muted-foreground">
-                        La délivrance complète s’effectue via l’API pharmacie. Cette page sert de point d’appui métier pour consulter l’ordonnance et télécharger le PDF.
-                    </p>
-                    <Button asChild>
-                        <Link href={clinicRoutes.prescriptions.pdf(prescription.id)}>
-                            <FileText className="size-4" />
-                            Télécharger le PDF
-                        </Link>
-                    </Button>
+                <Panel title="Délivrance pharmacie" contentClassName="space-y-4">
+                    {successMessage ? <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{successMessage}</p> : null}
+                    {errorMessage ? <p className="rounded-lg border border-destructive/20 bg-destructive/5 px-3 py-2 text-sm text-destructive">{errorMessage}</p> : null}
+
+                    {isDelivered ? (
+                        <p className="text-sm text-muted-foreground">Cette ordonnance est déjà délivrée.</p>
+                    ) : (
+                        <Form onSubmit={handleSubmit} className="space-y-4">
+                            <input type="hidden" name="reason" value={`Délivrance de l’ordonnance ${prescription.reference ?? ''}`} />
+
+                            <div className="space-y-3">
+                                {(prescription.items ?? []).map((item, index) => {
+                                    const matchingMedicationId = findMatchingMedicationId(item.medication, medications);
+
+                                    return (
+                                        <div key={item.id} className="grid gap-3 rounded-xl border p-4 md:grid-cols-[2fr_1fr_1fr]">
+                                            <div className="space-y-2">
+                                                <Label htmlFor={`medication-${item.id}`}>Médicament du stock</Label>
+                                                <Select defaultValue={matchingMedicationId} name={`items[${index}][medication_id]`} required>
+                                                    <SelectTrigger id={`medication-${item.id}`}>
+                                                        <SelectValue placeholder="Sélectionner" />
+                                                    </SelectTrigger>
+                                                    <SelectContent>
+                                                        {medications.map((medication) => (
+                                                            <SelectItem key={medication.id} value={String(medication.id)}>
+                                                                {medication.name}
+                                                                {medication.strength ? ` · ${medication.strength}` : ''}
+                                                                {medication.available_stock !== null && medication.available_stock !== undefined ? ` · stock ${medication.available_stock}` : ''}
+                                                            </SelectItem>
+                                                        ))}
+                                                    </SelectContent>
+                                                </Select>
+                                            </div>
+
+                                            <div className="space-y-2">
+                                                <Label htmlFor={`quantity-${item.id}`}>Quantité</Label>
+                                                <Input
+                                                    id={`quantity-${item.id}`}
+                                                    name={`items[${index}][quantity]`}
+                                                    type="number"
+                                                    min={1}
+                                                    defaultValue={item.quantity}
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div className="flex items-end text-sm text-muted-foreground">
+                                                <p>
+                                                    {item.quantity} unité(s) demandée(s) · {item.dosage ?? 'dosage non précisé'}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-3">
+                                <Button type="submit" disabled={submitting}>
+                                    {submitting ? <LoaderCircle className="size-4 animate-spin" /> : <Package className="size-4" />}
+                                    Délivrer l’ordonnance
+                                </Button>
+                                <Button asChild variant="outline">
+                                    <Link href={clinicRoutes.prescriptions.pdf(prescription.id)}>
+                                        <FileText className="size-4" />
+                                        Télécharger le PDF
+                                    </Link>
+                                </Button>
+                            </div>
+                        </Form>
+                    )}
                 </Panel>
             </div>
         </>

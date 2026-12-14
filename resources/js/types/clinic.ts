@@ -96,8 +96,18 @@ export type ClinicPrescription = {
     items?: ClinicPrescriptionItem[];
 };
 
+export type ClinicMedicationStock = {
+    id: number;
+    name: string;
+    code?: string | null;
+    unit?: string | null;
+    strength?: string | null;
+    available_stock?: number | null;
+};
+
 export type ClinicPrescriptionShowProps = {
     prescription: ClinicPrescription;
+    medications: ClinicMedicationStock[];
 };
 
 export type ClinicPatientShowProps = {
