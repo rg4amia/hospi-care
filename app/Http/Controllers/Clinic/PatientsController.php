@@ -1,0 +1,117 @@
+<?php
+
+namespace App\Http\Controllers\Clinic;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\V1\StorePatientRequest;
+use App\Http\Requests\Api\V1\UpdatePatientRequest;
+use App\Http\Resources\PatientResource;
+use App\Models\Patient;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class PatientsController extends Controller
+{
+    public function index(Request $request): Response
+    {
+        $this->authorize('viewAny', Patient::class);
+
+        $user = $request->user();
+
+        $patients = Patient::query()
+            ->when($request->filled('search'), function ($query) use ($request): void {
+                $search = $request->string('search')->trim()->toString();
+                $query->where(function ($query) use ($search): void {
+                    $query->where('patient_number', 'like', "%{$search}%")
+                        ->orWhere('first_name', 'like', "%{$search}%")
+                        ->orWhere('last_name', 'like', "%{$search}%");
+                });
+            })
+            ->when($request->filled('status'), fn ($query) => $query->where('status', $request->string('status')->toString()))
+            ->when($request->filled('facility_id'), fn ($query) => $query->where('facility_id', $request->integer('facility_id')))
+            ->when($user !== null && ! $user->hasRole('administrateur'), fn ($query) => $query->where('facility_id', $user->facility_id))
+            ->orderBy('last_name')
+            ->orderBy('first_name')
+            ->paginate(15)
+            ->withQueryString();
+
+        return Inertia::render('clinic/patients/index', [
+            'patients' => PatientResource::collection($patients),
+            'filters' => $request->only(['search', 'status', 'facility_id']),
+        ]);
+    }
+
+    public function show(Request $request, Patient $patient): Response
+    {
+        $this->abortIfCrossFacility($request, $patient);
+        $this->authorize('view', $patient);
+
+        return Inertia::render('clinic/patients/show', [
+            'patient' => new PatientResource($patient),
+        ]);
+    }
+
+    public function create(Request $request): Response
+    {
+        $this->authorize('create', Patient::class);
+
+        return Inertia::render('clinic/patients/create');
+    }
+
+    public function edit(Request $request, Patient $patient): Response
+    {
+        $this->abortIfCrossFacility($request, $patient);
+        $this->authorize('update', $patient);
+
+        return Inertia::render('clinic/patients/edit', [
+            'patient' => new PatientResource($patient),
+        ]);
+    }
+
+    public function store(StorePatientRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
+        $data['facility_id'] = $data['facility_id'] ?? $request->user()?->facility_id;
+
+        $patient = Patient::create($data);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Patient créé avec succès.']);
+
+        return to_route('clinic.patients.show', $patient);
+    }
+
+    public function update(UpdatePatientRequest $request, Patient $patient): RedirectResponse
+    {
+        $this->abortIfCrossFacility($request, $patient);
+        $this->authorize('update', $patient);
+
+        $patient->update($request->validated());
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Patient mis à jour avec succès.']);
+
+        return to_route('clinic.patients.show', $patient);
+    }
+
+    public function destroy(Request $request, Patient $patient): RedirectResponse
+    {
+        $this->abortIfCrossFacility($request, $patient);
+        $this->authorize('delete', $patient);
+
+        $patient->delete();
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Patient supprimé avec succès.']);
+
+        return to_route('clinic.patients');
+    }
+
+    private function abortIfCrossFacility(Request $request, Patient $patient): void
+    {
+        $user = $request->user();
+
+        if ($user !== null && ! $user->hasRole('administrateur') && $user->facility_id !== $patient->facility_id) {
+            abort(404);
+        }
+    }
+}
