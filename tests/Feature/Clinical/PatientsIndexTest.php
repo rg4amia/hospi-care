@@ -14,6 +14,10 @@ it('renders the patients clinic page with stats and paginated patients', functio
     Patient::factory()->create([
         'facility_id' => $facility->id,
         'patient_number' => 'PAT-0001',
+        'first_name' => 'Amina',
+        'last_name' => 'Diallo',
+        'birth_date' => '1990-01-01',
+        'sex' => 'F',
         'status' => PatientStatus::Actif,
     ]);
 
@@ -26,6 +30,10 @@ it('renders the patients clinic page with stats and paginated patients', functio
         ->assertInertia(fn (Assert $page) => $page
             ->component('clinic/patients/index')
             ->has('patients.data', 1)
+            ->where('patients.data.0.name', 'Amina Diallo')
+            ->where('patients.data.0.patientNumber', 'PAT-0001')
+            ->where('patients.data.0.birthDate', '1990-01-01')
+            ->where('patients.data.0.gender', 'F')
             ->where('stats.total', 1)
             ->where('stats.active', 1)
             ->where('stats.waitingVerification', 0)
