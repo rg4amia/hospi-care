@@ -10,7 +10,7 @@ class PatientCardTokenSeeder extends Seeder
 {
     public function run(): void
     {
-        Patient::query()->limit(5)->get()->each(function (Patient $patient): void {
+        Patient::query()->take(50)->get()->each(function (Patient $patient): void {
             PatientCardToken::factory()->create([
                 'facility_id' => $patient->facility_id,
                 'patient_id' => $patient->id,

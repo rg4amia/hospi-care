@@ -62,7 +62,16 @@ class DatabaseSeeder extends Seeder
         ])->assignRole('médecin');
 
         $this->call([
+            PatientSeeder::class,
+            AppointmentSeeder::class,
+            ConsultationSeeder::class,
+            AdmissionSeeder::class,
+            QueueTicketSeeder::class,
+            TeleconsultationSeeder::class,
             PrescriptionSeeder::class,
+            PatientCardTokenSeeder::class,
+            NursingCareSeeder::class,
+            NotificationSeeder::class,
         ]);
     }
 }

@@ -10,14 +10,18 @@ class NotificationSeeder extends Seeder
 {
     public function run(): void
     {
-        $user = User::query()->first();
+        $users = User::query()->take(2)->get();
 
-        if ($user === null) {
+        if ($users->isEmpty()) {
             return;
         }
 
-        Notification::factory()->count(3)->create([
-            'user_id' => $user->id,
-        ]);
+        foreach ($users as $user) {
+            Notification::factory()
+                ->count(3)
+                ->create([
+                    'user_id' => $user->id,
+                ]);
+        }
     }
 }

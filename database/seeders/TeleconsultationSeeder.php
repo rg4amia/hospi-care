@@ -12,14 +12,16 @@ class TeleconsultationSeeder extends Seeder
 {
     public function run(): void
     {
-        $facility = Facility::first() ?? Facility::factory()->create();
-        $patient = Patient::factory()->create(['facility_id' => $facility->id]);
-        $doctor = User::factory()->create(['facility_id' => $facility->id]);
+        $facility = Facility::query()->first() ?? Facility::factory()->create();
+        $patient = Patient::query()->where('facility_id', $facility->id)->first() ?? Patient::factory()->create(['facility_id' => $facility->id]);
+        $doctor = User::query()->where('facility_id', $facility->id)->first() ?? User::factory()->create(['facility_id' => $facility->id]);
 
-        Teleconsultation::factory()->create([
-            'facility_id' => $facility->id,
-            'patient_id' => $patient->id,
-            'doctor_id' => $doctor->id,
-        ]);
+        Teleconsultation::factory()
+            ->count(8)
+            ->create([
+                'facility_id' => $facility->id,
+                'patient_id' => $patient->id,
+                'doctor_id' => $doctor->id,
+            ]);
     }
 }
