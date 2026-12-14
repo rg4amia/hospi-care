@@ -14,7 +14,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { UserMenuContent } from '@/components/user-menu-content';
 import { useInitials } from '@/hooks/use-initials';
 import { clinicModules } from '@/lib/clinic-modules';
-import { notifications } from '@/routes/clinic';
+import clinicRoutes from '@/routes/clinic';
 
 const quickCreateSlugs = ['patients', 'appointments', 'consultations', 'billing'];
 
@@ -81,7 +81,7 @@ export function ClinicTopbar() {
                     aria-label="Notifications"
                     asChild
                 >
-                    <Link href={notifications()}>
+                    <Link href={clinicRoutes.notifications()}>
                         <Bell className="size-5 text-muted-foreground" />
                         <span className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-full bg-rose-500 text-[9px] font-bold text-white">
                             6

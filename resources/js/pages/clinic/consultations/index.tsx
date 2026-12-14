@@ -6,7 +6,7 @@ import { StatCard } from '@/components/clinic/stat-card';
 import { StatusBadge } from '@/components/clinic/status-badge';
 import { Button } from '@/components/ui/button';
 import type { ClinicConsultationsIndexProps } from '@/types/clinic';
-import { consultations as consultationsRoute } from '@/routes/clinic';
+import clinicRoutes from '@/routes/clinic';
 
 export default function ConsultationsIndex({ consultations: consultationItems, stats }: ClinicConsultationsIndexProps) {
     return (

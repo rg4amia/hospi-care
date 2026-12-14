@@ -1,22 +1,6 @@
 import type { InertiaLinkProps } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
-import {
-    administration,
-    analytics,
-    appointments,
-    billing,
-    consultations,
-    homeVisits,
-    hospitalization,
-    laboratory,
-    notifications,
-    patientCard,
-    patientPortal,
-    patients,
-    prescriptions,
-    queue,
-    telemedicine,
-} from '@/routes/clinic';
+import clinicRoutes from '@/routes/clinic';
 import {
     BarChart3,
     BedDouble,
@@ -75,7 +59,7 @@ export type ClinicModule = {
 export const clinicModules: ClinicModule[] = [
     {
         slug: 'patients',
-        href: patients(),
+        href: clinicRoutes.patients(),
         label: 'Patients',
         title: 'Gestion des patients',
         description: 'Dossiers administratifs et identité des patients.',
@@ -93,7 +77,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'patient-card',
-        href: patientCard(),
+        href: clinicRoutes.patients(),
         label: 'Carte patient QR',
         title: 'Carte patient QR Code',
         description: 'Émission et vérification des cartes patient.',
@@ -109,7 +93,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'appointments',
-        href: appointments(),
+        href: clinicRoutes.appointments(),
         label: 'Rendez-vous',
         title: 'Rendez-vous en ligne',
         description: 'Réservation, confirmation et reprogrammation.',
@@ -125,7 +109,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'queue',
-        href: queue(),
+        href: clinicRoutes.queue(),
         label: 'Tickets & file d’attente',
         title: 'Tickets & file d’attente',
         description: 'Appel des patients et suivi des files par service.',
@@ -141,7 +125,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'consultations',
-        href: consultations(),
+        href: clinicRoutes.consultations(),
         label: 'Consultations',
         title: 'Consultation médicale',
         description: 'Motif, constantes, diagnostic et prescription.',
@@ -157,7 +141,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'laboratory',
-        href: laboratory(),
+        href: clinicRoutes.laboratoryRequests(),
         label: 'Laboratoire & imagerie',
         title: 'Laboratoire & imagerie',
         description: 'Demandes d’examens, résultats et validation.',
@@ -174,7 +158,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'prescriptions',
-        href: prescriptions(),
+        href: clinicRoutes.prescriptions(),
         label: 'Ordonnances & pharmacie',
         title: 'Ordonnances & pharmacie',
         description: 'Ordonnances, délivrance et stock de médicaments.',
@@ -190,7 +174,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'pharmacy',
-        href: prescriptions(),
+        href: clinicRoutes.prescriptions(),
         label: 'Pharmacie & stock',
         title: 'Pharmacie & stock',
         description: 'Médicaments, lots, péremptions et délivrance.',
@@ -206,7 +190,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'hospitalization',
-        href: hospitalization(),
+        href: clinicRoutes.hospitalizations(),
         label: 'Hospitalisation',
         title: 'Hospitalisation',
         description: 'Admissions, chambres et occupation des lits.',
@@ -222,7 +206,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'telemedicine',
-        href: telemedicine(),
+        href: clinicRoutes.teleconsultations(),
         label: 'Téléconsultation',
         title: 'Téléconsultation',
         description: 'Sessions vidéo et salle d’attente virtuelle.',
@@ -237,7 +221,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'home-visits',
-        href: homeVisits(),
+        href: clinicRoutes.homeVisits(),
         label: 'Visites à domicile',
         title: 'Visites à domicile',
         description: 'Demandes, affectations et tournées.',
@@ -253,7 +237,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'billing',
-        href: billing(),
+        href: clinicRoutes.invoices(),
         label: 'Facturation & paiement',
         title: 'Facturation & paiement',
         description: 'Factures, encaissements et modes de paiement.',
@@ -269,7 +253,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'patient-portal',
-        href: patientPortal(),
+        href: clinicRoutes.search(),
         label: 'Portail patient',
         title: 'Portail patient',
         description: 'Accès patient aux rendez-vous, résultats et carte.',
@@ -284,7 +268,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'analytics',
-        href: analytics(),
+        href: clinicRoutes.search(),
         label: 'Statistiques & rapports',
         title: 'Statistiques & rapports',
         description: 'Indicateurs d’activité, recettes et satisfaction.',
@@ -301,7 +285,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'administration',
-        href: administration(),
+        href: clinicRoutes.notifications(),
         label: 'Administration',
         title: 'Administration',
         description: 'Utilisateurs, rôles, services et paramètres.',
@@ -317,7 +301,7 @@ export const clinicModules: ClinicModule[] = [
     },
     {
         slug: 'notifications',
-        href: notifications(),
+        href: clinicRoutes.notifications(),
         label: 'Notifications',
         title: 'Notifications',
         description: 'Rappels, résultats et alertes envoyés.',

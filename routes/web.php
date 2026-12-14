@@ -1,9 +1,22 @@
 <?php
 
+use App\Http\Controllers\Clinic\AdmissionsController;
 use App\Http\Controllers\Clinic\AppointmentsController;
 use App\Http\Controllers\Clinic\ConsultationsController;
+use App\Http\Controllers\Clinic\GlobalSearchController;
+use App\Http\Controllers\Clinic\HomeVisitsController;
+use App\Http\Controllers\Clinic\HospitalizationsController;
+use App\Http\Controllers\Clinic\InsurancesController;
+use App\Http\Controllers\Clinic\InvoicesController;
+use App\Http\Controllers\Clinic\LaboratoryRequestsController;
+use App\Http\Controllers\Clinic\NotificationsController;
+use App\Http\Controllers\Clinic\NursingCaresController;
 use App\Http\Controllers\Clinic\PatientsController;
+use App\Http\Controllers\Clinic\PaymentsController;
+use App\Http\Controllers\Clinic\PharmacyController;
+use App\Http\Controllers\Clinic\PrescriptionsController;
 use App\Http\Controllers\Clinic\QueueController;
+use App\Http\Controllers\Clinic\TeleconsultationsController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,6 +53,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('consultations/{consultation}/edit', [ConsultationsController::class, 'edit'])->name('consultations.edit');
         Route::match(['put', 'patch'], 'consultations/{consultation}', [ConsultationsController::class, 'update'])->name('consultations.update');
         Route::delete('consultations/{consultation}', [ConsultationsController::class, 'destroy'])->name('consultations.destroy');
+
+        Route::get('admissions', [AdmissionsController::class, 'index'])->name('admissions');
+        Route::get('laboratory-requests', [LaboratoryRequestsController::class, 'index'])->name('laboratory-requests');
+        Route::get('prescriptions', [PrescriptionsController::class, 'index'])->name('prescriptions');
+        Route::get('pharmacy', [PharmacyController::class, 'index'])->name('pharmacy');
+        Route::get('hospitalizations', [HospitalizationsController::class, 'index'])->name('hospitalizations');
+        Route::get('nursing-cares', [NursingCaresController::class, 'index'])->name('nursing-cares');
+        Route::get('teleconsultations', [TeleconsultationsController::class, 'index'])->name('teleconsultations');
+        Route::get('home-visits', [HomeVisitsController::class, 'index'])->name('home-visits');
+        Route::get('insurances', [InsurancesController::class, 'index'])->name('insurances');
+        Route::get('invoices', [InvoicesController::class, 'index'])->name('invoices');
+        Route::get('payments', [PaymentsController::class, 'index'])->name('payments');
+        Route::get('notifications', [NotificationsController::class, 'index'])->name('notifications');
+        Route::get('search', GlobalSearchController::class)->name('search');
     });
 });
 

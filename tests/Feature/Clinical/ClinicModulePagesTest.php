@@ -1,8 +1,10 @@
 <?php
 
 use App\Models\Appointment;
+use App\Models\Consultation;
 use App\Models\Facility;
 use App\Models\Patient;
+use App\Models\QueueTicket;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 use Spatie\Permission\Models\Role;
@@ -44,27 +46,16 @@ it('renders the patients clinic page with expected inertia data', function () {
             ->has('patients'));
 });
 
-it('renders the appointments clinic page with expected inertia data', function () {
+it('renders the patients create page', function () {
     $facility = Facility::factory()->create();
     Role::findOrCreate('médecin');
-    $patient = Patient::factory()->create(['facility_id' => $facility->id]);
-    $provider = User::factory()->create(['facility_id' => $facility->id]);
-    $provider->assignRole('médecin');
     $user = User::factory()->create(['facility_id' => $facility->id]);
     $user->assignRole('médecin');
 
-    $appointment = Appointment::factory()->create([
-        'facility_id' => $facility->id,
-        'patient_id' => $patient->id,
-        'provider_id' => $provider->id,
-    ]);
-
     $this->actingAs($user)
-        ->get(route('clinic.appointments'))
+        ->get(route('clinic.patients.create'))
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page
-            ->component('clinic/appointments/index')
-            ->has('appointments'));
+        ->assertInertia(fn (Assert $page) => $page->component('clinic/patients/create'));
 });
 
 it('creates a patient from the clinic module flow', function () {
@@ -123,4 +114,57 @@ it('creates an appointment from the clinic module flow', function () {
         'reference' => 'RDV-900001',
         'facility_id' => $facility->id,
     ]);
+});
+
+it('renders the appointments clinic page with expected inertia data', function () {
+    $facility = Facility::factory()->create();
+    Role::findOrCreate('médecin');
+    $patient = Patient::factory()->create(['facility_id' => $facility->id]);
+    $provider = User::factory()->create(['facility_id' => $facility->id]);
+    $provider->assignRole('médecin');
+    $user = User::factory()->create(['facility_id' => $facility->id]);
+    $user->assignRole('médecin');
+
+    Appointment::factory()->create([
+        'facility_id' => $facility->id,
+        'patient_id' => $patient->id,
+        'provider_id' => $provider->id,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('clinic.appointments'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('clinic/appointments/index')
+            ->has('appointments'));
+});
+
+it('renders the consultations clinic page with expected inertia data', function () {
+    $facility = Facility::factory()->create();
+    Role::findOrCreate('médecin');
+    Consultation::factory()->create(['facility_id' => $facility->id]);
+    $user = User::factory()->create(['facility_id' => $facility->id]);
+    $user->assignRole('médecin');
+
+    $this->actingAs($user)
+        ->get(route('clinic.consultations'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('clinic/consultations/index')
+            ->has('consultations'));
+});
+
+it('renders the queue display page with expected inertia data', function () {
+    $facility = Facility::factory()->create();
+    Role::findOrCreate('médecin');
+    QueueTicket::factory()->create(['facility_id' => $facility->id]);
+    $user = User::factory()->create(['facility_id' => $facility->id]);
+    $user->assignRole('médecin');
+
+    $this->actingAs($user)
+        ->get(route('clinic.queue.display'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('clinic/queue/display')
+            ->has('tickets'));
 });

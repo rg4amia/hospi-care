@@ -58,7 +58,7 @@ export default function PatientShow({ patient, stats, recentAppointments, recent
                             <div key={item.id} className="rounded-xl border p-4">
                                 <p className="font-semibold text-foreground">{item.reference}</p>
                                 <p className="text-sm text-muted-foreground">{item.reason}</p>
-                                <p className="text-sm text-muted-foreground">{item.date}</p>
+                                <p className="text-sm text-muted-foreground">{item.scheduledAt}</p>
                                 <StatusBadge label={item.status} />
                             </div>
                         ))}

@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/clinic/page-header';
 import { Panel } from '@/components/clinic/panel';
 import { Button } from '@/components/ui/button';
 import type { ClinicConsultationShowProps } from '@/types/clinic';
-import { consultations as consultationsRoute } from '@/routes/clinic';
+import clinicRoutes from '@/routes/clinic';
 
 export default function ConsultationEdit({ consultation }: ClinicConsultationShowProps) {
     return (
@@ -14,7 +14,7 @@ export default function ConsultationEdit({ consultation }: ClinicConsultationSho
                 <PageHeader
                     title={`Modifier ${consultation.reference}`}
                     description="Mettez à jour les informations de la consultation."
-                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.consultations.edit()}>Retour</Link></Button>}
+                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.consultations()}>Retour</Link></Button>}
                 />
                 <Panel title="Consultation" contentClassName="space-y-3">
                     <p>{consultation.patientName}</p>
