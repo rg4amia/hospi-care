@@ -7,6 +7,7 @@ export function PatientAvatar({
 }: {
     name: string;
     className?: string;
+    size?: 'sm' | 'md' | 'lg';
 }) {
     const getInitials = useInitials();
 

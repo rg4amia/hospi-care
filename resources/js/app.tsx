@@ -10,7 +10,7 @@ import SettingsLayout from '@/layouts/settings/layout';
 
 const appName = import.meta.env.VITE_APP_NAME || 'MediCore AI';
 
-void createInertiaApp({
+void (createInertiaApp as any)({
     resolve: async (name: string) => {
         const page = (await resolvePageComponent(
             `./pages/${name}.tsx`,
@@ -31,8 +31,8 @@ void createInertiaApp({
 
         return component;
     },
-    title: (title) => (title ? `${title} - ${appName}` : appName),
-    setup({ el, App, props }) {
+    title: (title: string) => (title ? `${title} - ${appName}` : appName),
+    setup({ el, App, props }: { el: HTMLElement; App: any; props: any }) {
         createRoot(el).render(
             <TooltipProvider delayDuration={0}>
                 <App {...props} />

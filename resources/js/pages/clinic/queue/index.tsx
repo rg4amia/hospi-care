@@ -16,7 +16,7 @@ export default function QueueIndex({ tickets, stats }: ClinicQueueIndexProps) {
                 <PageHeader
                     title="File d’attente"
                     description="Visualisez les tickets en attente, appelés et en cours."
-                    actions={<Button asChild><Link href={clinicRoutes.queue()}>Nouveau ticket</Link></Button>}
+                    actions={<Button asChild><Link href={clinicRoutes.queue.index()}>Nouveau ticket</Link></Button>}
                 />
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <StatCard label="En attente" value={stats.waiting} icon={TicketPlus} tone="orange" />

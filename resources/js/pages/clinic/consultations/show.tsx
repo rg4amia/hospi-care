@@ -15,7 +15,7 @@ export default function ConsultationShow({ consultation }: ClinicConsultationSho
                 <PageHeader
                     title={consultation.reference}
                     description={`${consultation.patientName} · ${consultation.date}`}
-                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.consultations()}>Retour</Link></Button>}
+                    actions={<Button asChild variant="outline"><Link href={consultationsRoute()}>Retour</Link></Button>}
                 />
                 <Panel title="Consultation" contentClassName="space-y-3">
                     <p><strong>Motif :</strong> {consultation.reason}</p>

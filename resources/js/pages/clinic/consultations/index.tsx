@@ -6,9 +6,9 @@ import { StatCard } from '@/components/clinic/stat-card';
 import { StatusBadge } from '@/components/clinic/status-badge';
 import { Button } from '@/components/ui/button';
 import type { ClinicConsultationsIndexProps } from '@/types/clinic';
-import clinicRoutes from '@/routes/clinic';
+import { consultations as consultationsRoute } from '@/routes/clinic';
 
-export default function ConsultationsIndex({ consultations, stats }: ClinicConsultationsIndexProps) {
+export default function ConsultationsIndex({ consultations: consultationItems, stats }: ClinicConsultationsIndexProps) {
     return (
         <>
             <Head title="Consultations" />
@@ -27,7 +27,7 @@ export default function ConsultationsIndex({ consultations, stats }: ClinicConsu
                 <Panel title="Consultations" contentClassName="overflow-x-auto">
                     <table className="w-full text-sm">
                         <thead><tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground"><th className="px-3 py-3">Référence</th><th className="px-3 py-3">Patient</th><th className="px-3 py-3">Médecin</th><th className="px-3 py-3">Motif</th><th className="px-3 py-3">Date</th><th className="px-3 py-3">Statut</th></tr></thead>
-                        <tbody>{consultations.map((item) => (<tr key={item.id} className="border-b last:border-b-0"><td className="px-3 py-4 font-medium text-foreground">{item.reference}</td><td className="px-3 py-4 text-muted-foreground">{item.patientName}</td><td className="px-3 py-4 text-muted-foreground">{item.doctorName}</td><td className="px-3 py-4 text-muted-foreground">{item.reason}</td><td className="px-3 py-4 text-muted-foreground">{item.date}</td><td className="px-3 py-4"><StatusBadge label={item.status} /></td></tr>))}</tbody>
+                        <tbody>{consultationItems.map((item) => (<tr key={item.id} className="border-b last:border-b-0"><td className="px-3 py-4 font-medium text-foreground">{item.reference}</td><td className="px-3 py-4 text-muted-foreground">{item.patientName}</td><td className="px-3 py-4 text-muted-foreground">{item.doctorName}</td><td className="px-3 py-4 text-muted-foreground">{item.reason}</td><td className="px-3 py-4 text-muted-foreground">{item.date}</td><td className="px-3 py-4"><StatusBadge label={item.status} /></td></tr>))}</tbody>
                     </table>
                 </Panel>
             </div>

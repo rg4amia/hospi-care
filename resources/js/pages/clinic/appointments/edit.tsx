@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/clinic/page-header';
 import { Panel } from '@/components/clinic/panel';
 import { Button } from '@/components/ui/button';
 import type { ClinicAppointmentShowProps } from '@/types/clinic';
-import clinicRoutes from '@/routes/clinic';
+import { appointments as appointmentsRoute } from '@/routes/clinic';
 
 export default function AppointmentEdit({ appointment }: ClinicAppointmentShowProps) {
     return (
@@ -14,7 +14,7 @@ export default function AppointmentEdit({ appointment }: ClinicAppointmentShowPr
                 <PageHeader
                     title={`Modifier ${appointment.reference}`}
                     description="Reprogrammez ou modifiez le rendez-vous."
-                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.appointments()}>Retour</Link></Button>}
+                    actions={<Button asChild variant="outline"><Link href={appointmentsRoute()}>Retour</Link></Button>}
                 />
                 <Panel title="Rendez-vous" contentClassName="space-y-3">
                     <p>{appointment.patientName}</p>

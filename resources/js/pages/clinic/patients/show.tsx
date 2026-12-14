@@ -42,7 +42,7 @@ export default function PatientShow({ patient, stats, recentAppointments, recent
 
                 <Panel title="Identité" contentClassName="space-y-4">
                     <div className="flex items-start gap-4">
-                        <PatientAvatar name={patient.name} avatarUrl={patient.avatarUrl} size="lg" />
+                        <PatientAvatar name={patient.name} />
                         <div className="space-y-1 text-sm text-muted-foreground">
                             <p className="text-base font-semibold text-foreground">{patient.name}</p>
                             <p>{patient.patientNumber}</p>
