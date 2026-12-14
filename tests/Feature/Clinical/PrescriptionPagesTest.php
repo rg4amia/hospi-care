@@ -31,7 +31,7 @@ it('renders the prescription list page', function () {
             ->has('prescriptions.data', 2));
 });
 
-it('renders the prescription detail page with items and pdf link', function () {
+it('renders the prescription detail page with reliable stock matching', function () {
     $facility = Facility::factory()->create();
     Role::findOrCreate('médecin');
     $patient = Patient::factory()->create(['facility_id' => $facility->id]);
@@ -40,15 +40,28 @@ it('renders the prescription detail page with items and pdf link', function () {
     $user = User::factory()->create(['facility_id' => $facility->id]);
     $user->assignRole('médecin');
 
-    $medication = Medication::factory()->create([
+    $codeMedication = Medication::factory()->create([
         'facility_id' => $facility->id,
-        'name' => 'Amlodipine 5 mg',
+        'name' => 'Amoxicilline 500 mg',
+        'code' => 'AMOX-500',
     ]);
 
     StockBatch::factory()->create([
         'facility_id' => $facility->id,
-        'medication_id' => $medication->id,
+        'medication_id' => $codeMedication->id,
         'quantity_remaining' => 24,
+    ]);
+
+    $equivalentMedication = Medication::factory()->create([
+        'facility_id' => $facility->id,
+        'name' => 'Paracétamol 500 mg',
+        'code' => null,
+    ]);
+
+    StockBatch::factory()->create([
+        'facility_id' => $facility->id,
+        'medication_id' => $equivalentMedication->id,
+        'quantity_remaining' => 12,
     ]);
 
     $prescription = Prescription::factory()->create([
@@ -61,10 +74,18 @@ it('renders the prescription detail page with items and pdf link', function () {
 
     PrescriptionItem::factory()->create([
         'prescription_id' => $prescription->id,
-        'medication' => 'Amlodipine',
-        'dosage' => '5 mg',
-        'instructions' => 'Une fois par jour',
-        'quantity' => 30,
+        'medication' => 'Traitement AMOX-500',
+        'dosage' => '500 mg',
+        'instructions' => 'Deux fois par jour',
+        'quantity' => 20,
+    ]);
+
+    PrescriptionItem::factory()->create([
+        'prescription_id' => $prescription->id,
+        'medication' => 'Paracétamol 500 mg',
+        'dosage' => '500 mg',
+        'instructions' => 'Si douleur',
+        'quantity' => 10,
     ]);
 
     $this->actingAs($user)
@@ -72,8 +93,10 @@ it('renders the prescription detail page with items and pdf link', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('clinic/prescriptions/show')
-            ->has('prescription.items', 1)
-            ->has('medications', 1)
+            ->has('prescription.items', 2)
+            ->has('medications', 2)
+            ->where('prescription.items.0.matched_medication_id', $codeMedication->id)
+            ->where('prescription.items.1.matched_medication_id', $equivalentMedication->id)
             ->where('prescription.reference', 'ORD-DETAIL-001'));
 });
 

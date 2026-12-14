@@ -9,15 +9,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import type { ClinicMedicationStock, ClinicPrescriptionShowProps } from '@/types/clinic';
+import type { ClinicPrescriptionShowProps } from '@/types/clinic';
 import clinicRoutes from '@/routes/clinic';
-
-function findMatchingMedicationId(itemMedication: string, medications: ClinicMedicationStock[]): string {
-    const lowerMedication = itemMedication.toLowerCase();
-    const match = medications.find((medication) => lowerMedication.includes(medication.name.toLowerCase()));
-
-    return match ? String(match.id) : '';
-}
 
 export default function PrescriptionShow({ prescription: initialPrescription, medications }: ClinicPrescriptionShowProps) {
     const [prescription, setPrescription] = useState(initialPrescription);
@@ -131,13 +124,13 @@ export default function PrescriptionShow({ prescription: initialPrescription, me
 
                             <div className="space-y-3">
                                 {(prescription.items ?? []).map((item, index) => {
-                                    const matchingMedicationId = findMatchingMedicationId(item.medication, medications);
+                                    const medicationId = item.matched_medication_id ? String(item.matched_medication_id) : '';
 
                                     return (
                                         <div key={item.id} className="grid gap-3 rounded-xl border p-4 md:grid-cols-[2fr_1fr_1fr]">
                                             <div className="space-y-2">
                                                 <Label htmlFor={`medication-${item.id}`}>Médicament du stock</Label>
-                                                <Select defaultValue={matchingMedicationId} name={`items[${index}][medication_id]`} required>
+                                                <Select defaultValue={medicationId} name={`items[${index}][medication_id]`} required>
                                                     <SelectTrigger id={`medication-${item.id}`}>
                                                         <SelectValue placeholder="Sélectionner" />
                                                     </SelectTrigger>
@@ -145,6 +138,7 @@ export default function PrescriptionShow({ prescription: initialPrescription, me
                                                         {medications.map((medication) => (
                                                             <SelectItem key={medication.id} value={String(medication.id)}>
                                                                 {medication.name}
+                                                                {medication.code ? ` · ${medication.code}` : ''}
                                                                 {medication.strength ? ` · ${medication.strength}` : ''}
                                                                 {medication.available_stock !== null && medication.available_stock !== undefined ? ` · stock ${medication.available_stock}` : ''}
                                                             </SelectItem>

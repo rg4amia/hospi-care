@@ -77,6 +77,7 @@ export type ClinicPrescriptionItem = {
     dosage?: string | null;
     instructions?: string | null;
     quantity: number;
+    matched_medication_id?: number | null;
 };
 
 export type ClinicPrescription = {
