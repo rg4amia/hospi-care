@@ -44,8 +44,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('appointments/{appointment}', [AppointmentsController::class, 'destroy'])->name('appointments.destroy');
 
         Route::get('queue', [QueueController::class, 'index'])->name('queue');
-        Route::get('queue/display', [QueueController::class, 'display'])->name('queue.display');
-
         Route::get('consultations', [ConsultationsController::class, 'index'])->name('consultations');
         Route::get('consultations/create', [ConsultationsController::class, 'create'])->name('consultations.create');
         Route::post('consultations', [ConsultationsController::class, 'store'])->name('consultations.store');
@@ -57,17 +55,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('admissions', [AdmissionsController::class, 'index'])->name('admissions');
         Route::get('laboratory-requests', [LaboratoryRequestsController::class, 'index'])->name('laboratory-requests');
         Route::get('prescriptions', [PrescriptionsController::class, 'index'])->name('prescriptions');
+        Route::get('prescriptions/{prescription}/pdf', [PrescriptionsController::class, 'pdf'])->name('prescriptions.pdf');
         Route::get('pharmacy', [PharmacyController::class, 'index'])->name('pharmacy');
-        Route::get('hospitalizations', [HospitalizationsController::class, 'index'])->name('hospitalizations');
-        Route::get('nursing-cares', [NursingCaresController::class, 'index'])->name('nursing-cares');
-        Route::get('teleconsultations', [TeleconsultationsController::class, 'index'])->name('teleconsultations');
+        Route::get('notifications', [NotificationsController::class, 'index'])->name('notifications');
         Route::get('home-visits', [HomeVisitsController::class, 'index'])->name('home-visits');
+        Route::get('hospitalizations', [HospitalizationsController::class, 'index'])->name('hospitalizations');
         Route::get('insurances', [InsurancesController::class, 'index'])->name('insurances');
         Route::get('invoices', [InvoicesController::class, 'index'])->name('invoices');
         Route::get('payments', [PaymentsController::class, 'index'])->name('payments');
-        Route::get('notifications', [NotificationsController::class, 'index'])->name('notifications');
-        Route::get('search', GlobalSearchController::class)->name('search');
+        Route::get('search', [GlobalSearchController::class, 'index'])->name('search');
+        Route::get('teleconsultations', [TeleconsultationsController::class, 'index'])->name('teleconsultations');
+        Route::get('nursing-cares', [NursingCaresController::class, 'index'])->name('nursing-cares');
     });
 });
-
-require __DIR__.'/settings.php';

@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import type { ClinicPatientShowProps } from '@/types/clinic';
 import clinicRoutes from '@/routes/clinic';
 
-export default function PatientShow({ patient, stats, recentAppointments, recentConsultations }: ClinicPatientShowProps) {
+export default function PatientShow({ patient, stats, recentAppointments, recentConsultations, recentPrescriptions }: ClinicPatientShowProps) {
     return (
         <>
             <Head title={patient.name} />
@@ -52,6 +52,18 @@ export default function PatientShow({ patient, stats, recentAppointments, recent
                     </div>
                 </Panel>
 
+                {patient.duplicate_candidates && patient.duplicate_candidates.length > 0 ? (
+                    <Panel title="Doublons potentiels" contentClassName="space-y-3">
+                        {patient.duplicate_candidates.map((candidate) => (
+                            <div key={candidate.id} className="rounded-xl border p-4">
+                                <p className="font-semibold text-foreground">{candidate.name}</p>
+                                <p className="text-sm text-muted-foreground">{candidate.patient_number}</p>
+                                <p className="text-sm text-muted-foreground">{candidate.phone ?? 'Téléphone non renseigné'}</p>
+                            </div>
+                        ))}
+                    </Panel>
+                ) : null}
+
                 <div className="grid gap-6 xl:grid-cols-2">
                     <Panel title="Derniers rendez-vous" contentClassName="space-y-3">
                         {recentAppointments.map((item) => (
@@ -81,6 +93,24 @@ export default function PatientShow({ patient, stats, recentAppointments, recent
                         </Button>
                     </Panel>
                 </div>
+
+                <Panel title="Ordonnances récentes" contentClassName="space-y-3">
+                    {recentPrescriptions.length > 0 ? (
+                        recentPrescriptions.map((item) => (
+                            <div key={item.id} className="rounded-xl border p-4">
+                                <p className="font-semibold text-foreground">{item.reference ?? `Ordonnance #${item.id}`}</p>
+                                <p className="text-sm text-muted-foreground">{item.diagnosis ?? 'Diagnostic non renseigné'}</p>
+                                <p className="text-sm text-muted-foreground">{item.prescribedAt ?? 'Date de prescription non renseignée'}</p>
+                                <StatusBadge label={item.status ?? 'Brouillon'} />
+                            </div>
+                        ))
+                    ) : (
+                        <p className="text-sm text-muted-foreground">Aucune ordonnance récente disponible.</p>
+                    )}
+                    <Button asChild variant="outline" className="mt-4 w-full sm:w-auto">
+                        <Link href={clinicRoutes.prescriptions()}>Voir toutes les ordonnances</Link>
+                    </Button>
+                </Panel>
             </div>
         </>
     );

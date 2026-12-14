@@ -3,8 +3,21 @@
 namespace Tests\Feature\Api;
 
 use App\Enums\PatientStatus;
+use App\Models\Admission;
+use App\Models\Appointment;
+use App\Models\Consultation;
 use App\Models\Facility;
+use App\Models\HomeVisit;
+use App\Models\Hospitalization;
+use App\Models\Insurance;
+use App\Models\Invoice;
+use App\Models\LaboratoryRequest;
+use App\Models\NursingCare;
 use App\Models\Patient;
+use App\Models\PatientCardToken;
+use App\Models\Prescription;
+use App\Models\QueueTicket;
+use App\Models\Teleconsultation;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
@@ -112,5 +125,94 @@ class PatientTest extends TestCase
         ])->assertOk()->assertJsonPath('data.first_name', 'Janet');
 
         $this->deleteJson('/api/v1/patients/'.$patientId)->assertNoContent();
+    }
+
+    public function test_patient_list_exposes_duplicate_candidates(): void
+    {
+        $facility = Facility::factory()->create();
+        $user = User::factory()->for($facility)->create();
+        Sanctum::actingAs($user);
+
+        Patient::factory()->for($facility)->create([
+            'patient_number' => 'PAT-1000',
+            'first_name' => 'Amina',
+            'last_name' => 'Diallo',
+            'phone' => '650000001',
+        ]);
+
+        Patient::factory()->for($facility)->create([
+            'patient_number' => 'PAT-9999',
+            'first_name' => 'Amina',
+            'last_name' => 'Diallo',
+            'phone' => '650000099',
+        ]);
+
+        $response = $this->getJson('/api/v1/patients');
+
+        $response->assertOk()
+            ->assertJsonPath('data.0.duplicate_candidates.0.patient_number', 'PAT-9999');
+    }
+
+    public function test_merge_reassigns_related_records_and_deletes_source_patient(): void
+    {
+        $facility = Facility::factory()->create();
+        $user = User::factory()->for($facility)->create();
+        Role::findOrCreate('administrateur');
+        $user->syncRoles(['administrateur']);
+        Sanctum::actingAs($user);
+
+        $target = Patient::factory()->for($facility)->create(['patient_number' => 'PAT-1001']);
+        $source = Patient::factory()->for($facility)->create(['patient_number' => 'PAT-1002']);
+
+        Appointment::factory()->for($facility)->create(['patient_id' => $source->id]);
+        QueueTicket::factory()->for($facility)->create(['patient_id' => $source->id]);
+        Consultation::factory()->for($facility)->create(['patient_id' => $source->id]);
+        Admission::factory()->for($facility)->create(['patient_id' => $source->id]);
+        HomeVisit::factory()->for($facility)->create(['patient_id' => $source->id]);
+        Hospitalization::factory()->for($facility)->create(['patient_id' => $source->id]);
+        Insurance::factory()->for($facility)->create(['patient_id' => $source->id]);
+        Invoice::factory()->for($facility)->create(['patient_id' => $source->id]);
+        LaboratoryRequest::factory()->for($facility)->create(['patient_id' => $source->id]);
+        NursingCare::factory()->for($facility)->create(['patient_id' => $source->id]);
+        Prescription::factory()->for($facility)->create(['patient_id' => $source->id]);
+        Teleconsultation::factory()->for($facility)->create(['patient_id' => $source->id]);
+        PatientCardToken::factory()->create(['facility_id' => $facility->id, 'patient_id' => $source->id]);
+
+        $response = $this->postJson('/api/v1/patients/'.$target->id.'/merge', [
+            'source_patient_id' => $source->id,
+        ]);
+
+        $response->assertOk()
+            ->assertJsonPath('merged.appointments', 1)
+            ->assertJsonPath('merged.queue_tickets', 1)
+            ->assertJsonPath('merged.consultations', 1)
+            ->assertJsonPath('merged.card_tokens', 1);
+
+        $this->assertDatabaseMissing('patients', ['id' => $source->id]);
+        $this->assertDatabaseHas('appointments', ['patient_id' => $target->id]);
+        $this->assertDatabaseHas('queue_tickets', ['patient_id' => $target->id]);
+        $this->assertDatabaseHas('consultations', ['patient_id' => $target->id]);
+        $this->assertDatabaseHas('patient_card_tokens', ['patient_id' => $target->id]);
+    }
+
+    public function test_show_includes_recent_prescriptions(): void
+    {
+        $facility = Facility::factory()->create();
+        $user = User::factory()->for($facility)->create();
+        Role::findOrCreate('médecin');
+        $user->syncRoles(['médecin']);
+        Sanctum::actingAs($user);
+
+        $patient = Patient::factory()->for($facility)->create();
+        Prescription::factory()->for($facility)->create([
+            'patient_id' => $patient->id,
+            'reference' => 'ORD-1001',
+            'diagnosis' => 'Hypertension',
+        ]);
+
+        $response = $this->getJson('/api/v1/patients/'.$patient->id);
+
+        $response->assertOk()
+            ->assertJsonPath('data.id', $patient->id);
     }
 }

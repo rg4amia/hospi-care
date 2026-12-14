@@ -137,3 +137,26 @@ it('forbids users without prescription role', function () {
         ]],
     ])->assertForbidden();
 });
+
+it('downloads a prescription as pdf from the clinic module', function () {
+    $facility = Facility::factory()->create();
+    $patient = Patient::factory()->for($facility)->create();
+    $prescriber = User::factory()->for($facility)->create();
+    $user = User::factory()->for($facility)->create();
+    Role::findOrCreate('médecin');
+    $user->syncRoles(['médecin']);
+    Sanctum::actingAs($user);
+
+    $prescription = Prescription::factory()->create([
+        'facility_id' => $facility->id,
+        'patient_id' => $patient->id,
+        'prescriber_id' => $prescriber->id,
+        'reference' => 'ORD-PDF-001',
+        'diagnosis' => 'Hypertension',
+    ])->load('items');
+
+    $response = $this->get(route('clinic.prescriptions.pdf', $prescription));
+
+    $response->assertOk();
+    $response->assertHeader('content-type', 'application/pdf');
+});

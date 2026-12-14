@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\StorePatientRequest;
 use App\Http\Requests\Api\V1\UpdatePatientRequest;
 use App\Http\Resources\PatientResource;
+use App\Http\Resources\PrescriptionResource;
 use App\Models\Patient;
+use App\Models\Prescription;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -48,8 +50,18 @@ class PatientsController extends Controller
         $this->abortIfCrossFacility($request, $patient);
         $this->authorize('view', $patient);
 
+        $patient->setAttribute('duplicate_candidates', $this->duplicateCandidatesFor($patient, $request->user()?->facility_id));
+
+        $prescriptions = Prescription::query()
+            ->with('items')
+            ->where('patient_id', $patient->id)
+            ->latest('prescribed_at')
+            ->limit(5)
+            ->get();
+
         return Inertia::render('clinic/patients/show', [
             'patient' => new PatientResource($patient),
+            'recent_prescriptions' => PrescriptionResource::collection($prescriptions),
         ]);
     }
 

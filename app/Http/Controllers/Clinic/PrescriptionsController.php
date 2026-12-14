@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Clinic;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PrescriptionResource;
 use App\Models\Prescription;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -21,5 +22,22 @@ class PrescriptionsController extends Controller
             'prescriptions' => PrescriptionResource::collection($items),
             'filters' => $request->only([]),
         ]);
+    }
+
+    public function pdf(Request $request, Prescription $prescription)
+    {
+        $this->authorize('view', $prescription);
+
+        if ($request->user() !== null && ! $request->user()->hasRole('administrateur') && $request->user()->facility_id !== $prescription->facility_id) {
+            abort(404);
+        }
+
+        $prescription->loadMissing(['patient', 'prescriber', 'items']);
+
+        $pdf = Pdf::loadView('clinic.prescriptions.pdf', [
+            'prescription' => $prescription,
+        ]);
+
+        return $pdf->download($prescription->reference.'.pdf');
     }
 }

@@ -32,6 +32,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             ->except(['destroy']);
 
         Route::apiResource('patients', PatientController::class);
+        Route::post('patients/{patient}/merge', [PatientController::class, 'merge'])->name('patients.merge');
         Route::get('patients/{patient}/card', [PatientCardTokenController::class, 'show'])->name('patients.card.show');
         Route::post('patients/{patient}/card', [PatientCardTokenController::class, 'store'])->name('patients.card.store');
         Route::delete('patients/{patient}/card', [PatientCardTokenController::class, 'destroy'])->name('patients.card.destroy');

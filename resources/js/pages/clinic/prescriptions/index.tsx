@@ -1,9 +1,11 @@
-import { Head } from '@inertiajs/react';
-import { ClipboardList } from 'lucide-react';
+import { Head, Link } from '@inertiajs/react';
+import { ClipboardList, Download } from 'lucide-react';
 import { PageHeader } from '@/components/clinic/page-header';
 import { Panel } from '@/components/clinic/panel';
+import { Button } from '@/components/ui/button';
 import { StatCard } from '@/components/clinic/stat-card';
 import { StatusBadge } from '@/components/clinic/status-badge';
+import clinicRoutes from '@/routes/clinic';
 type Prescription = {
     id: number;
     reference?: string;
@@ -28,9 +30,21 @@ export default function PrescriptionsIndex({ prescriptions }: PrescriptionsIndex
                 <Panel title="Dernières ordonnances" contentClassName="space-y-3">
                     {prescriptions.map((item) => (
                         <div key={item.id} className="rounded-xl border p-4">
-                            <p className="font-semibold">{item.reference ?? item.id}</p>
-                            <p className="text-sm text-muted-foreground">{item.patientName ?? 'Patient'}</p>
-                            <StatusBadge label={item.status ?? 'Brouillon'} />
+                            <div className="flex items-start justify-between gap-4">
+                                <div>
+                                    <p className="font-semibold">{item.reference ?? item.id}</p>
+                                    <p className="text-sm text-muted-foreground">{item.patientName ?? 'Patient'}</p>
+                                </div>
+                                <StatusBadge label={item.status ?? 'Brouillon'} />
+                            </div>
+                            <div className="mt-3">
+                                <Button asChild variant="outline" size="sm">
+                                    <Link href={clinicRoutes.prescriptions.pdf(item.id)}>
+                                        <Download className="mr-2 size-4" />
+                                        PDF
+                                    </Link>
+                                </Button>
+                            </div>
                         </div>
                     ))}
                 </Panel>

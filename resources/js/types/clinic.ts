@@ -64,8 +64,25 @@ export type ClinicConsultation = {
     note?: string;
 };
 
+export type ClinicPatientDuplicateCandidate = {
+    id: number;
+    patient_number: string;
+    name: string;
+    phone?: string | null;
+};
+
+export type ClinicPrescription = {
+    id: number;
+    reference?: string;
+    diagnosis?: string | null;
+    status?: string;
+    prescribedAt?: string | null;
+};
+
 export type ClinicPatientShowProps = {
-    patient: ClinicPatient;
+    patient: ClinicPatient & {
+        duplicate_candidates?: ClinicPatientDuplicateCandidate[];
+    };
     stats: {
         appointments: number;
         consultations: number;
@@ -74,6 +91,7 @@ export type ClinicPatientShowProps = {
     };
     recentAppointments: ClinicAppointment[];
     recentConsultations: ClinicConsultation[];
+    recentPrescriptions: ClinicPrescription[];
 };
 
 export type ClinicPatientIndexProps = {
