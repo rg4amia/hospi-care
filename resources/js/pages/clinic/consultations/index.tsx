@@ -16,7 +16,7 @@ export default function ConsultationsIndex({ consultations, stats }: ClinicConsu
                 <PageHeader
                     title="Consultations"
                     description="Suivez les consultations en cours, terminées et urgentes."
-                    actions={<Button asChild><Link href={clinicRoutes.consultations()}><Stethoscope className="size-4" />Nouvelle consultation</Link></Button>}
+                    actions={<Button asChild><Link href={clinicRoutes.consultations.create()}>Nouvelle consultation</Link></Button>}
                 />
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <StatCard label="Total" value={stats.total} icon={FileText} />

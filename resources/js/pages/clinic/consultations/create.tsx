@@ -13,7 +13,7 @@ export default function ConsultationCreate() {
                 <PageHeader
                     title="Nouvelle consultation"
                     description="Saisissez le motif, les constantes et le diagnostic."
-                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.consultations()}><ArrowLeft className="size-4" />Retour</Link></Button>}
+                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.consultations()}>Retour</Link></Button>}
                 />
                 <Panel title="Consultation" contentClassName="space-y-3">
                     <p>Motif · Antécédents · Constantes · Diagnostic · Prescription</p>

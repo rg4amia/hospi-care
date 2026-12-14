@@ -109,7 +109,7 @@ it('creates an appointment from the clinic module flow', function () {
         'reference' => 'RDV-900001',
         'specialty' => 'Médecine générale',
         'scheduled_at' => now()->addDay()->toISOString(),
-        'status' => 'en_attente',
+        'status' => 'En attente',
         'reason' => 'Contrôle de routine',
     ];
 

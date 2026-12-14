@@ -14,7 +14,7 @@ export default function ConsultationEdit({ consultation }: ClinicConsultationSho
                 <PageHeader
                     title={`Modifier ${consultation.reference}`}
                     description="Mettez à jour les informations de la consultation."
-                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.consultations()}><ArrowLeft className="size-4" />Retour</Link></Button>}
+                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.consultations()}>Retour</Link></Button>}
                 />
                 <Panel title="Consultation" contentClassName="space-y-3">
                     <p>{consultation.patientName}</p>

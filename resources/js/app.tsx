@@ -1,4 +1,5 @@
 import { createInertiaApp } from '@inertiajs/react';
+import { createRoot } from 'react-dom/client';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -10,30 +11,33 @@ import SettingsLayout from '@/layouts/settings/layout';
 const appName = import.meta.env.VITE_APP_NAME || 'MediCore AI';
 
 void createInertiaApp({
-    resolve: (name) =>
-        resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob('./pages/**/*.{js,jsx,ts,tsx}')),
-    title: (title) => (title ? `${title} - ${appName}` : appName),
-    layout: (name) => {
-        const normalizedName = name.toLowerCase();
+    resolve: async (name: string) => {
+        const page = (await resolvePageComponent(
+            `./pages/${name}.tsx`,
+            import.meta.glob('./pages/**/*.{js,jsx,ts,tsx}'),
+        )) as { default: any };
 
-        switch (true) {
-            case normalizedName === 'welcome':
-                return null;
-            case normalizedName.startsWith('auth/'):
-                return AuthLayout;
-            case normalizedName.startsWith('settings/'):
-                return [AppLayout, SettingsLayout];
-            default:
-                return AppLayout;
+        const component = page.default;
+
+        if (name === 'welcome') {
+            component.layout = null;
+        } else if (name.startsWith('auth/')) {
+            component.layout = AuthLayout;
+        } else if (name.startsWith('settings/')) {
+            component.layout = [AppLayout, SettingsLayout];
+        } else {
+            component.layout = AppLayout;
         }
+
+        return component;
     },
-    strictMode: true,
-    withApp(app) {
-        return (
+    title: (title) => (title ? `${title} - ${appName}` : appName),
+    setup({ el, App, props }) {
+        createRoot(el).render(
             <TooltipProvider delayDuration={0}>
-                {app}
+                <App {...props} />
                 <Toaster />
-            </TooltipProvider>
+            </TooltipProvider>,
         );
     },
     progress: {
@@ -41,5 +45,4 @@ void createInertiaApp({
     },
 });
 
-// This will set light / dark mode on load...
 initializeTheme();

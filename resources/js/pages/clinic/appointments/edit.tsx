@@ -14,7 +14,7 @@ export default function AppointmentEdit({ appointment }: ClinicAppointmentShowPr
                 <PageHeader
                     title={`Modifier ${appointment.reference}`}
                     description="Reprogrammez ou modifiez le rendez-vous."
-                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.appointments()}><ArrowLeft className="size-4" />Retour</Link></Button>}
+                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.appointments()}>Retour</Link></Button>}
                 />
                 <Panel title="Rendez-vous" contentClassName="space-y-3">
                     <p>{appointment.patientName}</p>

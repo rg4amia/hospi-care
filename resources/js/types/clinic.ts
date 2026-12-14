@@ -90,6 +90,14 @@ export type ClinicPatientFormProps = {
     patient?: ClinicPatientForm;
 };
 
+export type ClinicAppointmentShowProps = {
+    appointment: ClinicAppointment;
+};
+
+export type ClinicConsultationShowProps = {
+    consultation: ClinicConsultation;
+};
+
 export type ClinicAppointmentsIndexProps = {
     appointments: ClinicAppointment[];
     stats: {

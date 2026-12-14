@@ -36,70 +36,50 @@ export default function PatientShow({ patient, stats, recentAppointments, recent
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <StatCard label="Rendez-vous" value={stats.appointments} icon={CalendarDays} />
                     <StatCard label="Consultations" value={stats.consultations} icon={FileText} tone="green" />
-                    <StatCard label="Passages file" value={stats.queueEntries} icon={UserPlus} tone="violet" />
-                    <StatCard label="Documents" value={stats.documents} icon={FileText} tone="orange" />
+                    <StatCard label="Passages file" value={stats.queueEntries} icon={Phone} tone="orange" />
+                    <StatCard label="Documents" value={stats.documents} icon={FileText} tone="violet" />
                 </div>
 
-                <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-                    <Panel title="Informations patient" contentClassName="space-y-4">
-                        <div className="flex items-center gap-4">
-                            <PatientAvatar name={patient.name} className="size-14 text-base" />
-                            <div>
-                                <p className="text-lg font-semibold text-foreground">{patient.name}</p>
-                                <p className="text-sm text-muted-foreground">{patient.patientNumber}</p>
-                                <div className="mt-2"><StatusBadge label={patient.status} /></div>
+                <Panel title="Identité" contentClassName="space-y-4">
+                    <div className="flex items-start gap-4">
+                        <PatientAvatar name={patient.name} avatarUrl={patient.avatarUrl} size="lg" />
+                        <div className="space-y-1 text-sm text-muted-foreground">
+                            <p className="text-base font-semibold text-foreground">{patient.name}</p>
+                            <p>{patient.patientNumber}</p>
+                            <p>{patient.phone ?? 'Téléphone non renseigné'}</p>
+                            <StatusBadge label={patient.status} />
+                        </div>
+                    </div>
+                </Panel>
+
+                <div className="grid gap-6 xl:grid-cols-2">
+                    <Panel title="Derniers rendez-vous" contentClassName="space-y-3">
+                        {recentAppointments.map((item) => (
+                            <div key={item.id} className="rounded-xl border p-4">
+                                <p className="font-semibold text-foreground">{item.reference}</p>
+                                <p className="text-sm text-muted-foreground">{item.reason}</p>
+                                <p className="text-sm text-muted-foreground">{item.date}</p>
+                                <StatusBadge label={item.status} />
                             </div>
-                        </div>
-                        <div className="space-y-2 text-sm text-muted-foreground">
-                            <p><span className="font-medium text-foreground">Téléphone :</span> {patient.phone ?? '—'}</p>
-                            <p><span className="font-medium text-foreground">Naissance :</span> {patient.birthDate ?? '—'}</p>
-                            <p><span className="font-medium text-foreground">Groupe sanguin :</span> {patient.bloodGroup ?? '—'}</p>
-                            <p><span className="font-medium text-foreground">Assurance :</span> {patient.insurance ?? '—'}</p>
-                            <p><span className="font-medium text-foreground">Contact urgence :</span> {patient.emergencyContact ?? '—'}</p>
-                        </div>
+                        ))}
+                        <Button asChild variant="outline" className="mt-4 w-full sm:w-auto">
+                            <Link href={clinicRoutes.appointments()}>Voir tous les rendez-vous</Link>
+                        </Button>
                     </Panel>
 
-                    <div className="grid gap-6">
-                        <Panel title="Rendez-vous récents">
-                            <div className="space-y-3">
-                                {recentAppointments.map((item) => (
-                                    <div key={item.id} className="flex flex-col gap-2 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between">
-                                        <div>
-                                            <p className="font-semibold text-foreground">{item.reference}</p>
-                                            <p className="text-sm text-muted-foreground">{item.doctorName} · {item.specialty}</p>
-                                        </div>
-                                        <div className="flex items-center gap-3">
-                                            <p className="text-sm text-muted-foreground">{item.scheduledAt}</p>
-                                            <StatusBadge label={item.status} />
-                                        </div>
-                                    </div>
-                                ))}
+                    <Panel title="Dernières consultations" contentClassName="space-y-3">
+                        {recentConsultations.map((item) => (
+                            <div key={item.id} className="rounded-xl border p-4">
+                                <p className="font-semibold text-foreground">{item.reference}</p>
+                                <p className="text-sm text-muted-foreground">{item.reason}</p>
+                                <p className="text-sm text-muted-foreground">{item.date}</p>
+                                <StatusBadge label={item.status} />
                             </div>
-                            <Button asChild variant="outline" className="mt-4 w-full sm:w-auto">
-                                <Link href={clinicRoutes.appointments()}>Voir tous les rendez-vous</Link>
-                            </Button>
-                        </Panel>
-
-                        <Panel title="Consultations récentes">
-                            <div className="space-y-3">
-                                {recentConsultations.map((item) => (
-                                    <div key={item.id} className="flex flex-col gap-2 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between">
-                                        <div>
-                                            <p className="font-semibold text-foreground">{item.reference}</p>
-                                            <p className="text-sm text-muted-foreground">{item.reason}</p>
-                                        </div>
-                                        <div className="flex items-center gap-3">
-                                            <p className="text-sm text-muted-foreground">{item.date}</p>
-                                            <StatusBadge label={item.status} />
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                            <Button asChild variant="outline" className="mt-4 w-full sm:w-auto">
-                                <Link href={consultations()}>Voir toutes les consultations</Link>
-                            </Button>
-                        </Panel>
-                    </div>
+                        ))}
+                        <Button asChild variant="outline" className="mt-4 w-full sm:w-auto">
+                            <Link href={clinicRoutes.consultations()}>Voir toutes les consultations</Link>
+                        </Button>
+                    </Panel>
                 </div>
             </div>
         </>

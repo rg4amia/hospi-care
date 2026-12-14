@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, CalendarPlus, Clock3, Stethoscope } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { PageHeader } from '@/components/clinic/page-header';
 import { Panel } from '@/components/clinic/panel';
 import { StatusBadge } from '@/components/clinic/status-badge';
@@ -15,7 +15,7 @@ export default function AppointmentShow({ appointment }: ClinicAppointmentShowPr
                 <PageHeader
                     title={appointment.reference}
                     description={`${appointment.patientName} · ${appointment.scheduledAt}`}
-                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.appointments()}><ArrowLeft className="size-4" />Retour</Link></Button>}
+                    actions={<Button asChild variant="outline"><Link href={clinicRoutes.appointments()}>Retour</Link></Button>}
                 />
                 <Panel title="Détails du rendez-vous" contentClassName="space-y-3">
                     <p><strong>Patient :</strong> {appointment.patientName}</p>
