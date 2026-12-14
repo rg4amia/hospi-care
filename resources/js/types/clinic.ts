@@ -71,12 +71,33 @@ export type ClinicPatientDuplicateCandidate = {
     phone?: string | null;
 };
 
+export type ClinicPrescriptionItem = {
+    id: number;
+    medication: string;
+    dosage?: string | null;
+    instructions?: string | null;
+    quantity: number;
+};
+
 export type ClinicPrescription = {
     id: number;
+    facility_id?: number;
+    patient_id?: number;
+    prescriber_id?: number;
     reference?: string;
     diagnosis?: string | null;
     status?: string;
-    prescribedAt?: string | null;
+    patient_name?: string | null;
+    prescriber_name?: string | null;
+    prescribed_at?: string | null;
+    validated_at?: string | null;
+    ready_at?: string | null;
+    delivered_at?: string | null;
+    items?: ClinicPrescriptionItem[];
+};
+
+export type ClinicPrescriptionShowProps = {
+    prescription: ClinicPrescription;
 };
 
 export type ClinicPatientShowProps = {

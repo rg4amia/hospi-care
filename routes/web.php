@@ -55,6 +55,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('admissions', [AdmissionsController::class, 'index'])->name('admissions');
         Route::get('laboratory-requests', [LaboratoryRequestsController::class, 'index'])->name('laboratory-requests');
         Route::get('prescriptions', [PrescriptionsController::class, 'index'])->name('prescriptions');
+        Route::get('prescriptions/{prescription}', [PrescriptionsController::class, 'show'])->name('prescriptions.show');
         Route::get('prescriptions/{prescription}/pdf', [PrescriptionsController::class, 'pdf'])->name('prescriptions.pdf');
         Route::get('pharmacy', [PharmacyController::class, 'index'])->name('pharmacy');
         Route::get('notifications', [NotificationsController::class, 'index'])->name('notifications');

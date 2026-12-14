@@ -24,6 +24,17 @@ class PrescriptionsController extends Controller
         ]);
     }
 
+    public function show(Request $request, Prescription $prescription): Response
+    {
+        $this->authorize('view', $prescription);
+
+        $this->abortIfCrossFacility($request, $prescription);
+
+        return Inertia::render('clinic/prescriptions/show', [
+            'prescription' => new PrescriptionResource($prescription->loadMissing(['patient', 'prescriber', 'items'])),
+        ]);
+    }
+
     public function pdf(Request $request, Prescription $prescription)
     {
         $this->authorize('view', $prescription);
@@ -38,6 +49,13 @@ class PrescriptionsController extends Controller
             'prescription' => $prescription,
         ]);
 
-        return $pdf->download($prescription->reference.'.pdf');
+        return $pdf->download($prescription->reference . '.pdf');
+    }
+
+    private function abortIfCrossFacility(Request $request, Prescription $prescription): void
+    {
+        if ($request->user() !== null && ! $request->user()->hasRole('administrateur') && $request->user()->facility_id !== $prescription->facility_id) {
+            abort(404);
+        }
     }
 }

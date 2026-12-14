@@ -13,6 +13,8 @@ class PrescriptionResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
+        $patientName = trim((string) ($this->patient?->first_name . ' ' . $this->patient?->last_name));
+
         return [
             'id' => $this->id,
             'facility_id' => $this->facility_id,
@@ -21,6 +23,8 @@ class PrescriptionResource extends JsonResource
             'reference' => $this->reference,
             'diagnosis' => $this->diagnosis,
             'status' => $this->status instanceof \BackedEnum ? $this->status->value : $this->status,
+            'patient_name' => $patientName !== '' ? $patientName : null,
+            'prescriber_name' => $this->prescriber?->name,
             'prescribed_at' => $this->prescribed_at,
             'validated_at' => $this->validated_at,
             'ready_at' => $this->ready_at,

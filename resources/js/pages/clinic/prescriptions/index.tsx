@@ -1,11 +1,12 @@
 import { Head, Link } from '@inertiajs/react';
-import { ClipboardList, Download } from 'lucide-react';
+import { ClipboardList, Download, Eye } from 'lucide-react';
 import { PageHeader } from '@/components/clinic/page-header';
 import { Panel } from '@/components/clinic/panel';
 import { Button } from '@/components/ui/button';
 import { StatCard } from '@/components/clinic/stat-card';
 import { StatusBadge } from '@/components/clinic/status-badge';
 import clinicRoutes from '@/routes/clinic';
+
 type Prescription = {
     id: number;
     reference?: string;
@@ -37,7 +38,13 @@ export default function PrescriptionsIndex({ prescriptions }: PrescriptionsIndex
                                 </div>
                                 <StatusBadge label={item.status ?? 'Brouillon'} />
                             </div>
-                            <div className="mt-3">
+                            <div className="mt-3 flex flex-wrap gap-3">
+                                <Button asChild variant="outline" size="sm">
+                                    <Link href={clinicRoutes.prescriptions.show(item.id)}>
+                                        <Eye className="mr-2 size-4" />
+                                        Voir
+                                    </Link>
+                                </Button>
                                 <Button asChild variant="outline" size="sm">
                                     <Link href={clinicRoutes.prescriptions.pdf(item.id)}>
                                         <Download className="mr-2 size-4" />
